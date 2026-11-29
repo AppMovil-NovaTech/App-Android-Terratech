@@ -8,6 +8,7 @@ import com.novatech.terratech.core.infrastructure.local.TerraDatabase
 import com.novatech.terratech.core.infrastructure.remote.TerraApi
 import com.novatech.terratech.iam.infrastructure.local.SessionStore
 import com.novatech.terratech.monitoring.infrastructure.implementation.MonitoringRepositoryImpl
+import com.novatech.terratech.monitoring.infrastructure.implementation.ResourceRecommendationTexts
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
@@ -39,7 +40,7 @@ class MonitoringReadingsRefreshTest {
                 .addConverterFactory(GsonConverterFactory.create())
                 .build()
                 .create(TerraApi::class.java)
-        repository = MonitoringRepositoryImpl(api, db, SessionStore(context))
+        repository = MonitoringRepositoryImpl(api, db, SessionStore(context), ResourceRecommendationTexts(context))
     }
 
     @After

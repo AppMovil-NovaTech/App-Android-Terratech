@@ -1,5 +1,5 @@
 
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">TerraTech</string>
     <string name="tagline">Your land, connected</string>
     <string name="login">Sign in</string>
@@ -368,4 +368,30 @@
     <string name="thresholds_load_failed">The thresholds could not be loaded.</string>
     <string name="zone_select_sensor">Select the sensor linked to this zone to see its alerts.</string>
     <string name="fertility_zones_error">Could not load the fertility zones: %1$s</string>
+    <string name="rec_watering_urgent_title">Urgent irrigation – zone %1$s</string>
+    <string name="rec_watering_urgent_message">Current moisture is %1$.1f%%, below the minimum threshold of %2$.1f%%.</string>
+    <string name="rec_watering_urgent_action">Start irrigating zone %1$s for 25 minutes.</string>
+    <string name="rec_watering_suspend_title">Stop irrigation – zone %1$s</string>
+    <string name="rec_watering_suspend_message">Reported moisture is %1$.1f%%, above the recommended maximum of %2$.1f%%.</string>
+    <string name="rec_watering_suspend_action">Stop irrigating to prevent root rot.</string>
+    <string name="rec_watering_optimal_title">Optimal moisture level</string>
+    <string name="rec_watering_optimal_message">Zone %1$s reports %2$.1f%% moisture (optimal range: %3$.1f%% – %4$.1f%%).</string>
+    <string name="rec_watering_optimal_action">No irrigation is needed right now.</string>
+    <string name="rec_nutrients_multiple_title">Multiple nutrient deficiency – zone %1$s</string>
+    <string name="rec_nutrients_multiple_message">Detected values: N=%1$.1f ppm, P=%2$.1f ppm, K=%3$.1f ppm.</string>
+    <string name="rec_nutrients_multiple_action" tools:ignore="TypographyDashes">Apply 12 kg/ha of NPK 20-20-20 as a priority.</string>
+    <string name="rec_nitrogen_low_title">Nitrogen deficiency – zone %1$s</string>
+    <string name="rec_nitrogen_low_message">Low nitrogen level (%1$.1f ppm). Optimal range: 20–40 ppm.</string>
+    <string name="rec_nitrogen_low_action" tools:ignore="TypographyDashes">Apply 8 kg/ha of nitrogen (urea 46-0-0) to zone %1$s.</string>
+    <string name="rec_phosphorus_low_title">Phosphorus deficiency – zone %1$s</string>
+    <string name="rec_phosphorus_low_message">Low phosphorus level (%1$.1f ppm). Optimal range: 15–30 ppm.</string>
+    <string name="rec_phosphorus_low_action">Apply a phosphorus-rich fertilizer (DAP / superphosphate).</string>
+    <string name="rec_potassium_low_title">Potassium deficiency – zone %1$s</string>
+    <string name="rec_potassium_low_message">Low potassium level (%1$.1f ppm). Optimal range: 30–50 ppm.</string>
+    <string name="rec_potassium_low_action">Apply potassium nitrate or potassium chloride.</string>
+    <string name="rec_nutrients_ok_title">Adequate nutrients – zone %1$s</string>
+    <string name="rec_nutrients_ok_message">Current levels: N=%1$.1f ppm, P=%2$.1f ppm, K=%3$.1f ppm.</string>
+    <string name="rec_nutrients_ok_action">Levels are adequate. Keep the current fertilization plan.</string>
+    <string name="rec_default_zone">Zone</string>
+    <string name="suggested_action">Suggested action: %1$s</string>
 </resources>
