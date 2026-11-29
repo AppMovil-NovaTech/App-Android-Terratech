@@ -381,4 +381,5 @@
     <string name="notification_channel_email_desc">A summary and critical alerts sent to your registered email.</string>
     <string name="notification_channel_sms_desc">Emergency alerts by SMS to your contact number.</string>
     <string name="sensor_status">Status</string>
+    <string name="automatic_recommendations">Automatic recommendations</string>
 </resources>
