@@ -3,6 +3,9 @@ package com.novatech.terratech
 import androidx.lifecycle.ViewModelStore
 import com.novatech.terratech.iam.domain.entity.Session
 import com.novatech.terratech.monitoring.application.usecase.MonitoringActions
+import com.novatech.terratech.monitoring.domain.entity.FertilityZone
+import com.novatech.terratech.monitoring.domain.entity.Reading
+import com.novatech.terratech.monitoring.domain.valueobject.FertilityLevel
 import com.novatech.terratech.monitoring.presentation.viewmodel.MonitoringViewModel
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
@@ -171,6 +174,25 @@ class MonitoringStateTest {
                 runCurrent()
                 assertFalse(vm.state.value.offline)
                 assertNull(vm.state.value.error)
+            } finally {
+                store.clear()
+            }
+        }
+
+    @Test
+    fun fertilityZoneIsColoredFromItsThresholdsAndLatestReading() =
+        runTest(dispatcher) {
+            try {
+                val repo = FakeMonitoringRepository().apply {
+                    zones = listOf(FertilityZone(1, 1, 11, "North zone", emptyList()))
+                    // Potassium 10 ppm is below the zone minimum (30 ppm).
+                    samples.value = listOf(Reading(9, 11, Instant.now(), 70.0, 23.0, 30.0, 20.0, 10.0, "SIMULATED"))
+                }
+                val vm = vm(repo, FakeAccountRepository())
+                runCurrent()
+                vm.selectField(1)
+                runCurrent()
+                assertEquals(FertilityLevel.CRITICAL, vm.state.value.zoneLevels[1])
             } finally {
                 store.clear()
             }

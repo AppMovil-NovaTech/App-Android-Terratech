@@ -14,20 +14,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.novatech.terratech.R
 import com.novatech.terratech.notifications.domain.entity.NotificationItem
 import com.novatech.terratech.notifications.domain.entity.NotificationType
 
@@ -35,8 +31,6 @@ import com.novatech.terratech.notifications.domain.entity.NotificationType
 fun NotificationItemCard(
     item: NotificationItem,
     onClick: () -> Unit,
-    onViewReview: (NotificationItem) -> Unit,
-    onReplyReview: (NotificationItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val isCriticalReview = item.type == NotificationType.REVIEW && item.reviewDetails?.isCritical == true
@@ -99,34 +93,12 @@ fun NotificationItemCard(
                 val rating = item.reviewDetails.rating
                 val stars = "★".repeat(rating) + "☆".repeat(5 - rating)
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stars,
-                        color = if (item.reviewDetails.isCritical) MaterialTheme.colorScheme.error else Color(0xFFF59E0B),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-
-                    if (item.reviewDetails.isCritical) {
-                        OutlinedButton(
-                            onClick = { onReplyReview(item) },
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error
-                            ),
-                        ) {
-                            Text(stringResource(R.string.notification_reply))
-                        }
-                    } else {
-                        OutlinedButton(
-                            onClick = { onViewReview(item) },
-                        ) {
-                            Text(stringResource(R.string.notification_view_review))
-                        }
-                    }
-                }
+                // "View review" and "Reply" return once the backend sends productId (US30) and stores replies (US33).
+                Text(
+                    text = stars,
+                    color = if (item.reviewDetails.isCritical) MaterialTheme.colorScheme.error else Color(0xFFF59E0B),
+                    style = MaterialTheme.typography.titleMedium,
+                )
             }
         }
     }

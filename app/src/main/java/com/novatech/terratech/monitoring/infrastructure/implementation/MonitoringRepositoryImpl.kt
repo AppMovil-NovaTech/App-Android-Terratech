@@ -8,6 +8,7 @@ import com.novatech.terratech.iam.infrastructure.local.SessionStore
 import com.novatech.terratech.monitoring.domain.entity.FertilityZone
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 import com.novatech.terratech.monitoring.domain.entity.Field
+import com.novatech.terratech.monitoring.domain.entity.Reading
 import com.novatech.terratech.monitoring.domain.entity.Sensor
 import com.novatech.terratech.monitoring.domain.service.RecommendationEngine
 import com.novatech.terratech.monitoring.domain.repository.MonitoringRepository
@@ -21,6 +22,7 @@ import com.novatech.terratech.monitoring.infrastructure.remote.dto.CreateDeviceD
 import com.novatech.terratech.monitoring.infrastructure.remote.dto.CreateFieldDto
 import com.novatech.terratech.monitoring.infrastructure.remote.dto.FertilityZoneThresholdsDto
 import com.novatech.terratech.monitoring.infrastructure.remote.dto.FieldVertexDto
+import com.novatech.terratech.monitoring.infrastructure.remote.dto.LatestDto
 import kotlinx.coroutines.flow.firstOrNull
 import com.novatech.terratech.monitoring.infrastructure.remote.dto.UpdateFertilityZoneThresholdsDto
 import java.time.Instant
@@ -209,21 +211,29 @@ class MonitoringRepositoryImpl(
         return row.domain()
     }
 
+    private suspend fun latestOrNull(device: Int): LatestDto? =
+        try {
+            apiCall { api.latest(device) }
+        } catch (exception: Failure) {
+            if (
+                exception.code == "NO_READINGS" &&
+                exception.status == 404
+            ) null
+            else throw exception
+        }
+
+    override suspend fun latestReading(
+        user: Int,
+        device: Int
+    ): Reading? =
+        latestOrNull(device)?.reading?.row(user)?.domain()
+
     override suspend fun refreshReadings(
         user: Int,
         device: Int,
         days: Int
     ) {
-        val latestDto =
-            try {
-                apiCall { api.latest(device) }
-            } catch (exception: Failure) {
-                if (
-                    exception.code == "NO_READINGS" &&
-                    exception.status == 404
-                ) null
-                else throw exception
-            }
+        val latestDto = latestOrNull(device)
         val latest = latestDto?.reading
         val history = apiCall { api.history(device, days) }
         val rows =

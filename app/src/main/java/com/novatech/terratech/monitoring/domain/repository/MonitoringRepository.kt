@@ -70,6 +70,8 @@ interface MonitoringRepository {
 
     suspend fun refreshReadings(user: Int, device: Int, days: Int)
 
+    suspend fun latestReading(user: Int, device: Int): Reading?
+
     suspend fun refreshDetail(user: Int, device: Int, reading: Int)
 
     fun recommendations(user: Int, deviceId: Int): Flow<List<Recommendation>>
