@@ -17,7 +17,7 @@ import com.novatech.terratech.notifications.presentation.viewmodel.Notifications
 @Composable
 fun NotificationsScreen(
     userId: Int,
-    profileId: Int,
+    profileId: Int?,
     viewModel: NotificationsViewModel,
     modifier: Modifier = Modifier,
 ) {

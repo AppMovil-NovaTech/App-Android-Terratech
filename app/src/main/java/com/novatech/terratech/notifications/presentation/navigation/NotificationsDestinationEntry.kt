@@ -13,7 +13,7 @@ fun NavGraphBuilder.notificationsDestination(
     viewModel: NotificationsViewModel,
 ) {
     composable<NotificationsDestination> {
-        val profileId = profileState.profile?.id ?: 1
+        val profileId = profileState.profile?.id
         NotificationsScreen(
             userId = session.userId,
             profileId = profileId,

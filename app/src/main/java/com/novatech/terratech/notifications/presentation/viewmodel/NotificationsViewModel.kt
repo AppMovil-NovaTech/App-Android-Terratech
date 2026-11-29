@@ -20,7 +20,12 @@ class NotificationsViewModel @Inject constructor(
     private val _state = MutableStateFlow(NotificationsState())
     val state = _state.asStateFlow()
 
-    fun load(userId: Int, profileId: Int) {
+    fun load(userId: Int, profileId: Int?) {
+        // Without a farm profile there is no inbox; never fall back to another profile's notifications.
+        if (profileId == null) {
+            _state.value = NotificationsState(userId = userId)
+            return
+        }
         viewModelScope.launch {
             _state.update { it.copy(userId = userId, profileId = profileId, busy = true, error = null) }
             try {

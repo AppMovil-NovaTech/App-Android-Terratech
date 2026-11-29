@@ -13,8 +13,13 @@ class NotificationRepositoryImpl(
 ) : NotificationRepository {
 
     private val cachedNotifications = mutableListOf<NotificationItem>()
+    private var cachedProfileId: Int? = null
 
     override suspend fun getNotifications(userId: Int, profileId: Int): List<NotificationItem> {
+        if (cachedProfileId != profileId) {
+            cachedNotifications.clear()
+            cachedProfileId = profileId
+        }
         val remoteItems = try {
             apiCall { api.getNotifications(profileId) }.map { NotificationMapper.toDomain(it) }
         } catch (exception: Exception) {
