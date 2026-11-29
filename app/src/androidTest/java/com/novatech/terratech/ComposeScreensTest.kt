@@ -2,7 +2,11 @@ package com.novatech.terratech
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -19,14 +23,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.novatech.terratech.iam.presentation.state.AccountState
 import com.novatech.terratech.iam.presentation.ui.AccountScreen
+import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 import com.novatech.terratech.monitoring.domain.entity.Field
 import com.novatech.terratech.monitoring.domain.entity.Reading
+import com.novatech.terratech.monitoring.presentation.component.FertilityZoneThresholdsContent
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import com.novatech.terratech.monitoring.presentation.ui.FieldsScreen
 import com.novatech.terratech.monitoring.presentation.ui.HistoryScreen
@@ -87,6 +94,22 @@ class ComposeScreensTest {
         for (label in listOf("Soil moisture", "Soil temperature", "Nitrogen", "Phosphorus", "Potassium")) {
             compose.onNode(hasText(label) and hasClickAction()).assertWidthIsAtLeast(48.dp)
         }
+    }
+
+    @Test
+    fun zoneThresholdSettingsAreInEnglishByDefault() {
+        val thresholds = FertilityZoneThresholds(1, 20.0, 60.0, 20.0, 40.0, 15.0, 30.0, 30.0, 50.0)
+        compose.setContent {
+            TerraTechTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    FertilityZoneThresholdsContent(thresholds, false, null, false, {}, {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("Threshold settings").assertIsDisplayed()
+        compose.onNodeWithText("Soil moisture minimum").performTextReplacement("abc")
+        compose.onNodeWithText("Save thresholds").performScrollTo().performClick()
+        compose.onNodeWithText("Enter valid numbers.").assertIsDisplayed()
     }
 
     @Test

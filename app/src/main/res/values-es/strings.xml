@@ -337,4 +337,13 @@
     <string name="notification_channel_email">Correo electrónico</string>
     <string name="notification_channel_sms">Mensaje de texto (SMS)</string>
     <string name="notification_preferences_updated">Preferencias actualizadas</string>
+    <string name="zone_thresholds_title">Configuración de umbrales</string>
+    <string name="threshold_section">%1$s (%2$s)</string>
+    <string name="threshold_minimum">%1$s: mínimo</string>
+    <string name="threshold_maximum">%1$s: máximo</string>
+    <string name="thresholds_invalid_number">Introduce valores numéricos válidos.</string>
+    <string name="thresholds_invalid_range">Cada mínimo debe ser menor que su máximo. La humedad debe estar entre 0 y 100.</string>
+    <string name="save_thresholds">Guardar umbrales</string>
+    <string name="reset_thresholds">Restablecer valores</string>
+    <string name="close_thresholds">Cerrar configuración</string>
 </resources>

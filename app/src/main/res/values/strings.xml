@@ -337,4 +337,13 @@
     <string name="notification_channel_email">Email notifications</string>
     <string name="notification_channel_sms">SMS text messages</string>
     <string name="notification_preferences_updated">Preferences updated</string>
+    <string name="zone_thresholds_title">Threshold settings</string>
+    <string name="threshold_section">%1$s (%2$s)</string>
+    <string name="threshold_minimum">%1$s minimum</string>
+    <string name="threshold_maximum">%1$s maximum</string>
+    <string name="thresholds_invalid_number">Enter valid numbers.</string>
+    <string name="thresholds_invalid_range">Each minimum must be lower than its maximum. Moisture must be between 0 and 100.</string>
+    <string name="save_thresholds">Save thresholds</string>
+    <string name="reset_thresholds">Reset values</string>
+    <string name="close_thresholds">Close settings</string>
 </resources>
