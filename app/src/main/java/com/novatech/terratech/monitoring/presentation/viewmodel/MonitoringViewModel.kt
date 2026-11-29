@@ -663,10 +663,10 @@ constructor(
             val result = weatherUseCase(fieldId, forceRefresh = true)
             result
                 .onSuccess { weather ->
-                    mutable.update { it.copy(weather = weather, weatherBusy = false) }
+                    updateForField(fieldId) { it.copy(weather = weather, weatherBusy = false) }
                 }
                 .onFailure { error ->
-                    mutable.update { it.copy(weatherBusy = false, weatherError = error.message) }
+                    updateForField(fieldId) { it.copy(weatherBusy = false, weatherError = error.message) }
                 }
         }
     }
@@ -678,10 +678,10 @@ constructor(
             val result = weatherUseCase(fieldId, forceRefresh = false)
             result
                 .onSuccess { weather ->
-                    mutable.update { it.copy(weather = weather, weatherBusy = false) }
+                    updateForField(fieldId) { it.copy(weather = weather, weatherBusy = false) }
                 }
                 .onFailure { error ->
-                    mutable.update { it.copy(weatherBusy = false, weatherError = error.message) }
+                    updateForField(fieldId) { it.copy(weatherBusy = false, weatherError = error.message) }
                 }
         }
     }
@@ -693,10 +693,10 @@ constructor(
             val result = satelliteUseCase.latest(fieldId, forceRefresh = false)
             result
                 .onSuccess { image ->
-                    mutable.update { it.copy(satelliteImage = image, satelliteBusy = false) }
+                    updateForField(fieldId) { it.copy(satelliteImage = image, satelliteBusy = false) }
                 }
                 .onFailure { error ->
-                    mutable.update { it.copy(satelliteBusy = false, satelliteError = error.message) }
+                    updateForField(fieldId) { it.copy(satelliteBusy = false, satelliteError = error.message) }
                 }
         }
     }
@@ -709,10 +709,10 @@ constructor(
             val result = satelliteUseCase.byDate(fieldId, date)
             result
                 .onSuccess { image ->
-                    mutable.update { it.copy(satelliteImage = image, satelliteBusy = false) }
+                    updateForField(fieldId) { it.copy(satelliteImage = image, satelliteBusy = false) }
                 }
                 .onFailure { error ->
-                    mutable.update { it.copy(satelliteBusy = false, satelliteError = error.message) }
+                    updateForField(fieldId) { it.copy(satelliteBusy = false, satelliteError = error.message) }
                 }
         }
     }
@@ -731,16 +731,20 @@ constructor(
             val resB = satelliteUseCase.byDate(fieldId, dateB)
             if (resA.isSuccess && resB.isSuccess) {
                 val comparison = comparisonUseCase(resA.getOrThrow(), resB.getOrThrow())
-                mutable.update { it.copy(comparisonResult = comparison, comparisonBusy = false) }
+                updateForField(fieldId) { it.copy(comparisonResult = comparison, comparisonBusy = false) }
             } else {
                 val error =
                     resA.exceptionOrNull()?.message
                         ?: resB.exceptionOrNull()?.message
                         ?: "Error comparing vegetation periods"
-                mutable.update { it.copy(comparisonBusy = false, comparisonError = error) }
+                updateForField(fieldId) { it.copy(comparisonBusy = false, comparisonError = error) }
             }
         }
     }
+
+    // Weather, satellite and comparison calls are not cancelled on field change; drop late results.
+    private fun updateForField(fieldId: Int, transform: (MonitoringState) -> MonitoringState) =
+        mutable.update { if (it.fieldId == fieldId) transform(it) else it }
 
     fun createField(
         profile: Int,
