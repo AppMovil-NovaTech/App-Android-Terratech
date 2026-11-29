@@ -243,7 +243,7 @@ class MonitoringRepositoryImpl(
             dao.sensors(user).firstOrNull()?.find { it.id == device }?.fieldId
                 ?: latestDto?.fieldId
         val fieldName = fieldId?.let { fid -> dao.fields(user).firstOrNull()?.find { it.id == fid }?.name } ?: "Zona"
-        val minMoisture = dao.download(user, device, days).firstOrNull()?.minimumMoisture ?: 30.0
+        val minMoisture = history.minimumMoisturePercent
 
         val recommendations = rows.flatMap { readingRow ->
             val reading = readingRow.domain()
