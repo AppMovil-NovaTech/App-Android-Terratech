@@ -61,6 +61,7 @@ class FakeMonitoringRepository : MonitoringRepository {
     var registerCalls = 0
     var occupied = false
     var selected: Pair<Int?, Int?> = null to null
+    var zones: List<FertilityZone> = emptyList()
 
     private val initialThresholds = FertilityZoneThresholds(
         zoneId = 1,
@@ -132,7 +133,15 @@ class FakeMonitoringRepository : MonitoringRepository {
         field: Int
     ): List<FertilityZone> {
         connected()
-        return emptyList()
+        return if (field == 1) zones else emptyList()
+    }
+
+    override suspend fun latestReading(
+        user: Int,
+        device: Int
+    ): Reading? {
+        connected()
+        return samples.value.filter { it.deviceId == device }.maxByOrNull { it.recordedAt }
     }
 
     override suspend fun fertilityZoneThresholds(
