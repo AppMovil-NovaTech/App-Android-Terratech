@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.novatech.terratech.R
+import com.novatech.terratech.core.presentation.format.errorText
 import com.novatech.terratech.core.presentation.component.FarmCard
 import com.novatech.terratech.core.presentation.component.PrimaryButton
 import com.novatech.terratech.monitoring.presentation.component.SatelliteDatePickerDialog
@@ -120,7 +121,7 @@ fun VegetationComparisonContent(
 
         if (monitoringState.comparisonError != null) {
             Text(
-                text = monitoringState.comparisonError,
+                text = errorText(monitoringState.comparisonError),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 8.dp),

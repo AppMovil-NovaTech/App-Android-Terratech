@@ -10,12 +10,14 @@ import com.novatech.terratech.monitoring.application.usecase.GetSatelliteImage
 import com.novatech.terratech.monitoring.application.usecase.MonitoringActions
 import com.novatech.terratech.monitoring.domain.entity.FertilityZone
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
+import com.novatech.terratech.monitoring.domain.entity.SatelliteNotFoundException
 import com.novatech.terratech.monitoring.domain.valueobject.Coordinates
 import com.novatech.terratech.monitoring.domain.valueobject.FertilityLevel
 import com.novatech.terratech.monitoring.domain.valueobject.evaluateReadingFertility
 import com.novatech.terratech.monitoring.domain.valueobject.FieldDraft
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.IOException
 import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -734,9 +736,11 @@ constructor(
                 updateForField(fieldId) { it.copy(comparisonResult = comparison, comparisonBusy = false) }
             } else {
                 val error =
-                    resA.exceptionOrNull()?.message
-                        ?: resB.exceptionOrNull()?.message
-                        ?: "Error comparing vegetation periods"
+                    when (resA.exceptionOrNull() ?: resB.exceptionOrNull()) {
+                        is SatelliteNotFoundException -> "SATELLITE_NOT_FOUND"
+                        is IOException -> "OFFLINE"
+                        else -> "UNKNOWN_ERROR"
+                    }
                 updateForField(fieldId) { it.copy(comparisonBusy = false, comparisonError = error) }
             }
         }
