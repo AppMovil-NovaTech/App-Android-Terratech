@@ -79,7 +79,7 @@ class NavigationGraphTest {
                     monitoringState = monitoringState.copy(fieldId = sensor.fieldId, deviceId = id)
                 },
                 createField = { _, _ -> },
-                registerSensor = { _, _ -> },
+                registerSensor = { _, _, _ -> },
                 changeDays = { days -> monitoringState = monitoringState.copy(days = days) },
                 readDetail = {},
                 refresh = {},
