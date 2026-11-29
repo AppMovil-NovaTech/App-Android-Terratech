@@ -25,6 +25,7 @@ import com.novatech.terratech.inventory.presentation.state.InventoryState
 import com.novatech.terratech.inventory.presentation.viewmodel.InventoryViewModel
 import com.novatech.terratech.monitoring.presentation.navigation.navigationActions
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
+import com.novatech.terratech.monitoring.presentation.viewmodel.FieldInsightsViewModel
 import com.novatech.terratech.monitoring.presentation.viewmodel.MonitoringViewModel
 import com.novatech.terratech.notifications.presentation.viewmodel.NotificationPreferencesViewModel
 import com.novatech.terratech.notifications.presentation.viewmodel.NotificationsViewModel
@@ -41,6 +42,7 @@ internal fun SignedInApp(
     accountViewModel: AccountViewModel,
     profileViewModel: ProfileViewModel,
     monitoringViewModel: MonitoringViewModel,
+    insightsViewModel: FieldInsightsViewModel = hiltViewModel(),
     inventoryViewModel: InventoryViewModel = hiltViewModel(),
     notificationsViewModel: NotificationsViewModel = hiltViewModel(),
     preferencesViewModel: NotificationPreferencesViewModel = hiltViewModel(),
@@ -130,7 +132,10 @@ internal fun SignedInApp(
             if (destination == AppDestination.INVENTORY) inventoryViewModel.refresh()
             else if (destination == AppDestination.NOTIFICATIONS) {
                 notificationsViewModel.load(session.userId, profileState.profile?.id)
-            } else monitoringViewModel.refresh()
+            } else {
+                monitoringViewModel.refresh()
+                insightsViewModel.reload()
+            }
         },
         onSignIn = {
             previousToken = session.token
@@ -146,6 +151,7 @@ internal fun SignedInApp(
             profileState = profileState,
             monitoringState = monitoringState,
             monitoringActions = monitoringActions,
+            insightsViewModel = insightsViewModel,
             inventoryState = inventoryState,
             inventoryActions = inventoryActions,
             profileActions = profileActions,

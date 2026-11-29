@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navigation
 import com.novatech.terratech.core.presentation.navigation.AppNavigator
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
+import com.novatech.terratech.monitoring.presentation.viewmodel.FieldInsightsViewModel
 import com.novatech.terratech.profile.presentation.state.ProfileState
 
 fun NavGraphBuilder.monitoringGraph(
@@ -11,12 +12,13 @@ fun NavGraphBuilder.monitoringGraph(
     state: MonitoringState,
     profileState: ProfileState,
     actions: MonitoringNavigationActions,
+    insightsViewModel: FieldInsightsViewModel,
 ) {
     navigation<FieldsGraph>(startDestination = FieldsDestination) {
         fieldsDestination(navigator, state, profileState)
         createFieldDestination(navigator, state, profileState, actions)
-        fieldSensorsDestination(navigator, state, actions)
-        vegetationComparisonDestination(navigator, state, actions)
+        fieldSensorsDestination(navigator, state, actions, insightsViewModel)
+        vegetationComparisonDestination(navigator, state, insightsViewModel)
         registerSensorDestination(navigator, state, actions)
         sensorDestination(navigator, state, actions)
         historyDestination(navigator, state, actions)

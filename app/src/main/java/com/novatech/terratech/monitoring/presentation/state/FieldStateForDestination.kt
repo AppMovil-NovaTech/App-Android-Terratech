@@ -8,7 +8,8 @@ fun MonitoringState.forField(fieldId: Int): MonitoringState =
             deviceId = null,
             readings = emptyList(),
             download = null,
-            weather = null,
-            satelliteImage = null,
-            comparisonResult = null,
         )
+
+/** Until the insights catch up with a newly opened field, show an empty state instead of the previous field's. */
+fun FieldInsightsState.forField(fieldId: Int): FieldInsightsState =
+    if (this.fieldId == fieldId) this else FieldInsightsState(fieldId = fieldId)

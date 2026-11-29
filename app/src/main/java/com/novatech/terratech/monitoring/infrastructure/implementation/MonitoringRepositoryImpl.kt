@@ -26,6 +26,7 @@ import com.novatech.terratech.monitoring.infrastructure.remote.dto.LatestDto
 import kotlinx.coroutines.flow.firstOrNull
 import com.novatech.terratech.monitoring.infrastructure.remote.dto.UpdateFertilityZoneThresholdsDto
 import java.time.Instant
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.map
 
 class MonitoringRepositoryImpl(
@@ -243,23 +244,30 @@ class MonitoringRepositoryImpl(
             dao.sensors(user).firstOrNull()?.find { it.id == device }?.fieldId
                 ?: latestDto?.fieldId
         val fieldName = fieldId?.let { fid -> dao.fields(user).firstOrNull()?.find { it.id == fid }?.name } ?: "Zona"
-        val minMoisture = dao.download(user, device, days).firstOrNull()?.minimumMoisture ?: 30.0
+        val minMoisture = history.minimumMoisturePercent
 
-        val recommendations = rows.flatMap { readingRow ->
-            val reading = readingRow.domain()
-            RecommendationEngine.evaluate(
-                reading = reading,
-                zoneName = fieldName,
-                minimumMoisture = minMoisture
-            ).map { it.row(user) }
-        }
+        // Only the newest reading's advice is shown (MonitoringState.deviceRecommendations).
+        val newest = rows.maxByOrNull { it.recordedAt }
+        val recommendations =
+            newest
+                ?.let {
+                    RecommendationEngine.evaluate(
+                        reading = it.domain(),
+                        zoneName = fieldName,
+                        minimumMoisture = minMoisture
+                    )
+                }
+                .orEmpty()
+                .map { it.row(user) }
 
-        val currentReadingId = rows.maxByOrNull { it.recordedAt }?.id
+        val currentReadingId = newest?.id
         val webhookRows =
             if (currentReadingId != null) {
                 val remoteWebhooks =
                     try {
                         apiCall { api.webhookRecommendations(fieldId = fieldId, deviceId = null) }
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
                     } catch (_: Exception) {
                         emptyList()
                     }

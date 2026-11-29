@@ -13,6 +13,7 @@ import com.novatech.terratech.inventory.presentation.state.InventoryState
 import com.novatech.terratech.monitoring.presentation.navigation.MonitoringNavigationActions
 import com.novatech.terratech.monitoring.presentation.navigation.monitoringGraph
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
+import com.novatech.terratech.monitoring.presentation.viewmodel.FieldInsightsViewModel
 import com.novatech.terratech.notifications.presentation.navigation.notificationsGraph
 import com.novatech.terratech.notifications.presentation.viewmodel.NotificationPreferencesViewModel
 import com.novatech.terratech.notifications.presentation.viewmodel.NotificationsViewModel
@@ -28,6 +29,7 @@ internal fun TerraTechNavHost(
     profileState: ProfileState,
     monitoringState: MonitoringState,
     monitoringActions: MonitoringNavigationActions,
+    insightsViewModel: FieldInsightsViewModel,
     inventoryState: InventoryState,
     inventoryActions: InventoryNavigationActions,
     profileActions: ProfileNavigationActions,
@@ -36,7 +38,7 @@ internal fun TerraTechNavHost(
 ) {
     NavHost(navController = navController, startDestination = HomeGraph) {
         homeGraph(navigator, session, profileState, monitoringState)
-        monitoringGraph(navigator, monitoringState, profileState, monitoringActions)
+        monitoringGraph(navigator, monitoringState, profileState, monitoringActions, insightsViewModel)
         inventoryGraph(
             navigator,
             inventoryState,

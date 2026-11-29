@@ -7,17 +7,13 @@ import com.novatech.terratech.monitoring.domain.repository.SatelliteImageReposit
 import com.novatech.terratech.monitoring.infrastructure.mapper.domain
 import com.novatech.terratech.monitoring.infrastructure.mapper.row
 import com.novatech.terratech.monitoring.infrastructure.remote.MonitoringApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.CancellationException
 
 class SatelliteImageRepositoryImpl(
     private val api: MonitoringApi,
     private val db: TerraDatabase,
 ) : SatelliteImageRepository {
     private val dao = db.dao()
-
-    override fun latestImage(fieldId: Int): Flow<SatelliteImage?> =
-        dao.latestImage(fieldId).map { row -> row?.domain(isOffline = true) }
 
     override suspend fun getLatestImage(fieldId: Int, forceRefresh: Boolean): Result<SatelliteImage> {
         val cached = dao.findLatestImage(fieldId)
@@ -35,6 +31,8 @@ class SatelliteImageRepositoryImpl(
             } else {
                 Result.failure(Exception("Error al obtener imagen satelital: HTTP " + response.code()))
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (exception: Exception) {
             if (cached != null) {
                 Result.success(cached.domain(isOffline = true))
@@ -70,6 +68,8 @@ class SatelliteImageRepositoryImpl(
             } else {
                 Result.failure(Exception("Error al obtener imagen satelital: HTTP " + response.code()))
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (exception: Exception) {
             if (cached != null) {
                 Result.success(cached.domain(isOffline = true))

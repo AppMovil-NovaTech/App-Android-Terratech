@@ -38,12 +38,14 @@ import com.novatech.terratech.monitoring.presentation.component.FertilityThresho
 import com.novatech.terratech.monitoring.presentation.component.IrrigationSuspensionBanner
 import com.novatech.terratech.monitoring.presentation.component.SatelliteOverlayViewer
 import com.novatech.terratech.monitoring.presentation.component.WeatherForecastCard
+import com.novatech.terratech.monitoring.presentation.state.FieldInsightsState
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import com.novatech.terratech.ui.theme.Muted
 
 @Composable
 fun SensorsScreen(
     state: MonitoringState,
+    insights: FieldInsightsState = FieldInsightsState(),
     onChoose: (Int) -> Unit,
     onRegister: () -> Unit,
 
@@ -98,13 +100,13 @@ fun SensorsScreen(
 
             // Recomendacion de suspension del riego
             if (
-                state.weather
+                insights.weather
                     ?.combinedRecommendation
                     ?.suspensionRecommended == true
             ) {
                 item {
                     IrrigationSuspensionBanner(
-                        state.weather.combinedRecommendation
+                        insights.weather.combinedRecommendation
                     )
                 }
             }
@@ -112,9 +114,9 @@ fun SensorsScreen(
             // Pronostico del clima
             item {
                 WeatherForecastCard(
-                    weather = state.weather,
-                    isLoading = state.weatherBusy,
-                    errorMessage = state.weatherError,
+                    weather = insights.weather,
+                    isLoading = insights.weatherBusy,
+                    errorMessage = insights.weatherError,
                     onRefresh = onRefreshWeather,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -123,13 +125,13 @@ fun SensorsScreen(
             // Mapa de la parcela e imagenes satelitales
             item {
 
-                if (state.isSatelliteView) {
+                if (insights.isSatelliteView) {
 
                     SatelliteOverlayViewer(
-                        satelliteImage = state.satelliteImage,
+                        satelliteImage = insights.satelliteImage,
                         isSatelliteMode = true,
-                        isLoading = state.satelliteBusy,
-                        errorMessage = state.satelliteError,
+                        isLoading = insights.satelliteBusy,
+                        errorMessage = insights.satelliteError,
                         onToggleMode = onToggleSatelliteMode,
                         onSelectDate = onSelectSatelliteDate,
                         onNavigateToCompare = onCompareVegetation,
