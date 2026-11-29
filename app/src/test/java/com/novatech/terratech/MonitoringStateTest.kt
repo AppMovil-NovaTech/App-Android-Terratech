@@ -2,16 +2,11 @@ package com.novatech.terratech
 
 import androidx.lifecycle.ViewModelStore
 import com.novatech.terratech.iam.domain.entity.Session
-import com.novatech.terratech.monitoring.application.usecase.CompareVegetationPeriod
-import com.novatech.terratech.monitoring.application.usecase.GetFieldWeather
-import com.novatech.terratech.monitoring.application.usecase.GetSatelliteImage
 import com.novatech.terratech.monitoring.application.usecase.MonitoringActions
 import com.novatech.terratech.monitoring.domain.entity.FertilityZone
-import com.novatech.terratech.monitoring.domain.entity.Field
 import com.novatech.terratech.monitoring.domain.entity.Reading
 import com.novatech.terratech.monitoring.domain.valueobject.FertilityLevel
 import com.novatech.terratech.monitoring.presentation.viewmodel.MonitoringViewModel
-import java.io.IOException
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -198,59 +193,6 @@ class MonitoringStateTest {
                 vm.selectField(1)
                 runCurrent()
                 assertEquals(FertilityLevel.CRITICAL, vm.state.value.zoneLevels[1])
-            } finally {
-                store.clear()
-            }
-        }
-
-    @Test
-    fun lateWeatherOfThePreviousFieldIsIgnored() =
-        runTest(dispatcher) {
-            try {
-                val repo = FakeMonitoringRepository()
-                repo.plots.value += Field(2, 1, "South", 3000.0, "Clay", -12.1, -77.1, "Grapes")
-                val weather = FakeFieldWeatherRepository()
-                val account = FakeAccountRepository().apply { session.value = session(1) }
-                val vm =
-                    MonitoringViewModel(MonitoringActions(repo), account, GetFieldWeather(weather))
-                        .also { store.put("monitoring", it) }
-                runCurrent()
-                vm.selectField(1)
-                runCurrent()
-                vm.selectField(2)
-                runCurrent()
-                weather.complete(2)
-                runCurrent()
-                weather.complete(1)
-                runCurrent()
-                assertEquals(2, vm.state.value.weather?.fieldId)
-            } finally {
-                store.clear()
-            }
-        }
-
-    @Test
-    fun vegetationComparisonErrorIsACodeNotARawMessage() =
-        runTest(dispatcher) {
-            try {
-                val satellite =
-                    GetSatelliteImage(FakeSatelliteImageRepository(IOException("Unable to resolve host")))
-                val account = FakeAccountRepository().apply { session.value = session(1) }
-                val vm =
-                    MonitoringViewModel(
-                            MonitoringActions(FakeMonitoringRepository()),
-                            account,
-                            null,
-                            satellite,
-                            CompareVegetationPeriod(),
-                        )
-                        .also { store.put("monitoring", it) }
-                runCurrent()
-                vm.selectField(1)
-                runCurrent()
-                vm.compareVegetation("2026-10-01", "2026-11-01")
-                runCurrent()
-                assertEquals("OFFLINE", vm.state.value.comparisonError)
             } finally {
                 store.clear()
             }

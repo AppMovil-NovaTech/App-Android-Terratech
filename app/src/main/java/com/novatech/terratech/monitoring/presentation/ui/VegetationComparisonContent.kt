@@ -25,12 +25,12 @@ import com.novatech.terratech.core.presentation.component.FarmCard
 import com.novatech.terratech.core.presentation.component.PrimaryButton
 import com.novatech.terratech.monitoring.presentation.component.SatelliteDatePickerDialog
 import com.novatech.terratech.monitoring.presentation.component.VegetationComparisonCard
-import com.novatech.terratech.monitoring.presentation.state.MonitoringState
+import com.novatech.terratech.monitoring.presentation.state.FieldInsightsState
 import com.novatech.terratech.ui.theme.Muted
 
 @Composable
 fun VegetationComparisonContent(
-    monitoringState: MonitoringState,
+    insights: FieldInsightsState,
     onCompare: (String, String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -105,12 +105,12 @@ fun VegetationComparisonContent(
 
             PrimaryButton(
                 text = stringResource(R.string.compare_action),
-                enabled = dateA.isNotBlank() && dateB.isNotBlank() && !monitoringState.comparisonBusy,
+                enabled = dateA.isNotBlank() && dateB.isNotBlank() && !insights.comparisonBusy,
                 onClick = { onCompare(dateA.trim(), dateB.trim()) },
             )
         }
 
-        if (monitoringState.comparisonBusy) {
+        if (insights.comparisonBusy) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.Center,
@@ -119,16 +119,16 @@ fun VegetationComparisonContent(
             }
         }
 
-        if (monitoringState.comparisonError != null) {
+        if (insights.comparisonError != null) {
             Text(
-                text = errorText(monitoringState.comparisonError),
+                text = errorText(insights.comparisonError),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 8.dp),
             )
         }
 
-        val result = monitoringState.comparisonResult
+        val result = insights.comparisonResult
         if (result != null) {
             VegetationComparisonCard(comparison = result)
         }

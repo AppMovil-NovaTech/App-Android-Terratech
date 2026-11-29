@@ -4,20 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.novatech.terratech.core.domain.Failure
 import com.novatech.terratech.iam.domain.repository.AccountRepository
-import com.novatech.terratech.monitoring.application.usecase.CompareVegetationPeriod
-import com.novatech.terratech.monitoring.application.usecase.GetFieldWeather
-import com.novatech.terratech.monitoring.application.usecase.GetSatelliteImage
 import com.novatech.terratech.monitoring.application.usecase.MonitoringActions
 import com.novatech.terratech.monitoring.domain.entity.FertilityZone
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
-import com.novatech.terratech.monitoring.domain.entity.SatelliteNotFoundException
 import com.novatech.terratech.monitoring.domain.valueobject.Coordinates
 import com.novatech.terratech.monitoring.domain.valueobject.FertilityLevel
 import com.novatech.terratech.monitoring.domain.valueobject.evaluateReadingFertility
 import com.novatech.terratech.monitoring.domain.valueobject.FieldDraft
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.io.IOException
 import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -41,9 +36,6 @@ class MonitoringViewModel
 constructor(
     private val actions: MonitoringActions,
     private val account: AccountRepository,
-    private val getFieldWeather: GetFieldWeather? = null,
-    private val getSatelliteImage: GetSatelliteImage? = null,
-    private val compareVegetationPeriod: CompareVegetationPeriod? = null,
 ) : ViewModel() {
     private val mutable = MutableStateFlow(MonitoringState())
     val state = mutable.asStateFlow()
@@ -146,9 +138,6 @@ constructor(
                 created = false,
                 createdFieldId = null,
                 createdSensorId = null,
-                weatherError = null,
-                satelliteError = null,
-                comparisonError = null,
             )
         }
     }
@@ -188,8 +177,6 @@ constructor(
             selectDevice(cached.id)
         }
 
-        loadWeather(id)
-        loadLatestSatellite(id)
         refresh()
     }
 
@@ -629,11 +616,6 @@ constructor(
             pendingRefresh = true
             return
         }
-        val currentField = mutable.value.fieldId
-        if (currentField != null) {
-            loadWeather(currentField)
-            loadLatestSatellite(currentField)
-        }
         request {
             actions.refreshFields(it)
 
@@ -656,99 +638,6 @@ constructor(
             actions.refreshDetail(user, it, id)
         }
     }
-
-    fun refreshWeather() {
-        val fieldId = mutable.value.fieldId ?: return
-        val weatherUseCase = getFieldWeather ?: return
-        viewModelScope.launch {
-            mutable.update { it.copy(weatherBusy = true, weatherError = null) }
-            val result = weatherUseCase(fieldId, forceRefresh = true)
-            result
-                .onSuccess { weather ->
-                    updateForField(fieldId) { it.copy(weather = weather, weatherBusy = false) }
-                }
-                .onFailure { error ->
-                    updateForField(fieldId) { it.copy(weatherBusy = false, weatherError = error.message) }
-                }
-        }
-    }
-
-    fun loadWeather(fieldId: Int) {
-        val weatherUseCase = getFieldWeather ?: return
-        viewModelScope.launch {
-            mutable.update { it.copy(weatherBusy = true, weatherError = null) }
-            val result = weatherUseCase(fieldId, forceRefresh = false)
-            result
-                .onSuccess { weather ->
-                    updateForField(fieldId) { it.copy(weather = weather, weatherBusy = false) }
-                }
-                .onFailure { error ->
-                    updateForField(fieldId) { it.copy(weatherBusy = false, weatherError = error.message) }
-                }
-        }
-    }
-
-    fun loadLatestSatellite(fieldId: Int) {
-        val satelliteUseCase = getSatelliteImage ?: return
-        viewModelScope.launch {
-            mutable.update { it.copy(satelliteBusy = true, satelliteError = null) }
-            val result = satelliteUseCase.latest(fieldId, forceRefresh = false)
-            result
-                .onSuccess { image ->
-                    updateForField(fieldId) { it.copy(satelliteImage = image, satelliteBusy = false) }
-                }
-                .onFailure { error ->
-                    updateForField(fieldId) { it.copy(satelliteBusy = false, satelliteError = error.message) }
-                }
-        }
-    }
-
-    fun loadSatelliteByDate(date: String) {
-        val fieldId = mutable.value.fieldId ?: return
-        val satelliteUseCase = getSatelliteImage ?: return
-        viewModelScope.launch {
-            mutable.update { it.copy(satelliteBusy = true, satelliteError = null) }
-            val result = satelliteUseCase.byDate(fieldId, date)
-            result
-                .onSuccess { image ->
-                    updateForField(fieldId) { it.copy(satelliteImage = image, satelliteBusy = false) }
-                }
-                .onFailure { error ->
-                    updateForField(fieldId) { it.copy(satelliteBusy = false, satelliteError = error.message) }
-                }
-        }
-    }
-
-    fun toggleSatelliteMode() {
-        mutable.update { it.copy(isSatelliteView = !it.isSatelliteView) }
-    }
-
-    fun compareVegetation(dateA: String, dateB: String) {
-        val fieldId = mutable.value.fieldId ?: return
-        val satelliteUseCase = getSatelliteImage ?: return
-        val comparisonUseCase = compareVegetationPeriod ?: return
-        viewModelScope.launch {
-            mutable.update { it.copy(comparisonBusy = true, comparisonError = null) }
-            val resA = satelliteUseCase.byDate(fieldId, dateA)
-            val resB = satelliteUseCase.byDate(fieldId, dateB)
-            if (resA.isSuccess && resB.isSuccess) {
-                val comparison = comparisonUseCase(resA.getOrThrow(), resB.getOrThrow())
-                updateForField(fieldId) { it.copy(comparisonResult = comparison, comparisonBusy = false) }
-            } else {
-                val error =
-                    when (resA.exceptionOrNull() ?: resB.exceptionOrNull()) {
-                        is SatelliteNotFoundException -> "SATELLITE_NOT_FOUND"
-                        is IOException -> "OFFLINE"
-                        else -> "UNKNOWN_ERROR"
-                    }
-                updateForField(fieldId) { it.copy(comparisonBusy = false, comparisonError = error) }
-            }
-        }
-    }
-
-    // Weather, satellite and comparison calls are not cancelled on field change; drop late results.
-    private fun updateForField(fieldId: Int, transform: (MonitoringState) -> MonitoringState) =
-        mutable.update { if (it.fieldId == fieldId) transform(it) else it }
 
     fun createField(
         profile: Int,
