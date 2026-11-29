@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.novatech.terratech.iam.presentation.state.AccountState
@@ -77,6 +79,14 @@ class ComposeScreensTest {
         compose.onNodeWithText("30 days").performClick()
         compose.runOnIdle { assertEquals(30, selected) }
         compose.onNodeWithText("No readings in this range").assertIsDisplayed()
+    }
+
+    @Test
+    fun historyIndicatorChipsKeepAUsableTouchWidth() {
+        compose.setContent { TerraTechTheme { HistoryScreen(MonitoringState(), {}, {}, {}) } }
+        for (label in listOf("Soil moisture", "Soil temperature", "Nitrogen", "Phosphorus", "Potassium")) {
+            compose.onNode(hasText(label) and hasClickAction()).assertWidthIsAtLeast(48.dp)
+        }
     }
 
     @Test
