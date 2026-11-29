@@ -87,4 +87,13 @@ class MonitoringReadingsRefreshTest {
         val watering = db.dao().recommendations(1, 7).first().single { it.type == "WATERING" }
         assertEquals("CRITICAL", watering.severity)
     }
+
+    @Test
+    fun onlyTheNewestReadingGetsRecommendations() = runBlocking {
+        serve(minimumMoisture = 30.0, moistures = listOf(20.0, 50.0, 90.0))
+
+        repository.refreshReadings(user = 1, device = 7, days = 30)
+
+        assertEquals(setOf(3), db.dao().recommendations(1, 7).first().map { it.readingId }.toSet())
+    }
 }

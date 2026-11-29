@@ -245,16 +245,21 @@ class MonitoringRepositoryImpl(
         val fieldName = fieldId?.let { fid -> dao.fields(user).firstOrNull()?.find { it.id == fid }?.name } ?: "Zona"
         val minMoisture = history.minimumMoisturePercent
 
-        val recommendations = rows.flatMap { readingRow ->
-            val reading = readingRow.domain()
-            RecommendationEngine.evaluate(
-                reading = reading,
-                zoneName = fieldName,
-                minimumMoisture = minMoisture
-            ).map { it.row(user) }
-        }
+        // Only the newest reading's advice is shown (MonitoringState.deviceRecommendations).
+        val newest = rows.maxByOrNull { it.recordedAt }
+        val recommendations =
+            newest
+                ?.let {
+                    RecommendationEngine.evaluate(
+                        reading = it.domain(),
+                        zoneName = fieldName,
+                        minimumMoisture = minMoisture
+                    )
+                }
+                .orEmpty()
+                .map { it.row(user) }
 
-        val currentReadingId = rows.maxByOrNull { it.recordedAt }?.id
+        val currentReadingId = newest?.id
         val webhookRows =
             if (currentReadingId != null) {
                 val remoteWebhooks =
