@@ -28,8 +28,6 @@ fun NotificationsContent(
     state: NotificationsState,
     onFilterSelected: (NotificationFilter) -> Unit,
     onNotificationClick: (NotificationItem) -> Unit,
-    onViewReview: (NotificationItem) -> Unit,
-    onReplyReview: (NotificationItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -71,8 +69,6 @@ fun NotificationsContent(
                     NotificationItemCard(
                         item = item,
                         onClick = { onNotificationClick(item) },
-                        onViewReview = onViewReview,
-                        onReplyReview = onReplyReview,
                     )
                 }
             }

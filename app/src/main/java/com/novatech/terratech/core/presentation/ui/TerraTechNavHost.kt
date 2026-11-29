@@ -52,7 +52,6 @@ internal fun TerraTechNavHost(
             monitoringState.fields.isNotEmpty(),
         )
         notificationsGraph(
-            navigator,
             session,
             profileState,
             notificationsViewModel,

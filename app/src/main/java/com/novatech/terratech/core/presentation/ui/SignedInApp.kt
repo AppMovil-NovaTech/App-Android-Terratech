@@ -53,8 +53,7 @@ internal fun SignedInApp(
 
     val notificationsState by notificationsViewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(session.userId, profileState.profile?.id) {
-        val profileId = profileState.profile?.id ?: 1
-        notificationsViewModel.load(session.userId, profileId)
+        notificationsViewModel.load(session.userId, profileState.profile?.id)
     }
 
     val inventoryActions =
@@ -130,7 +129,7 @@ internal fun SignedInApp(
         onRefresh = {
             if (destination == AppDestination.INVENTORY) inventoryViewModel.refresh()
             else if (destination == AppDestination.NOTIFICATIONS) {
-                notificationsViewModel.load(session.userId, profileState.profile?.id ?: 1)
+                notificationsViewModel.load(session.userId, profileState.profile?.id)
             } else monitoringViewModel.refresh()
         },
         onSignIn = {

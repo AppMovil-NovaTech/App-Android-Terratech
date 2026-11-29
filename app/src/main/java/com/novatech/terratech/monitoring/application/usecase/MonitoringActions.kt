@@ -68,6 +68,9 @@ class MonitoringActions(private val repository: MonitoringRepository) {
         repository.refreshReadings(user, device, days)
     }
 
+    suspend fun latestReading(user: Int, device: Int) =
+        repository.latestReading(user, device)
+
     suspend fun refreshDetail(user: Int, device: Int, reading: Int) =
         repository.refreshDetail(user, device, reading)
 

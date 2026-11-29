@@ -8,8 +8,11 @@ import com.novatech.terratech.monitoring.application.usecase.CompareVegetationPe
 import com.novatech.terratech.monitoring.application.usecase.GetFieldWeather
 import com.novatech.terratech.monitoring.application.usecase.GetSatelliteImage
 import com.novatech.terratech.monitoring.application.usecase.MonitoringActions
+import com.novatech.terratech.monitoring.domain.entity.FertilityZone
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 import com.novatech.terratech.monitoring.domain.valueobject.Coordinates
+import com.novatech.terratech.monitoring.domain.valueobject.FertilityLevel
+import com.novatech.terratech.monitoring.domain.valueobject.evaluateReadingFertility
 import com.novatech.terratech.monitoring.domain.valueobject.FieldDraft
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -162,6 +165,7 @@ constructor(
                 readings = emptyList(),
                 download = null,
                 fertilityZones = emptyList(),
+                zoneLevels = emptyMap(),
                 fertilityZonesError = null,
                 thresholdZoneId = null,
                 zoneThresholds = null,
@@ -296,6 +300,29 @@ constructor(
             }
     }
 
+    // A zone without valid thresholds or a fresh reading stays unclassified (grey) instead of failing the map.
+    private suspend fun zoneLevels(
+        user: Int,
+        field: Int,
+        zones: List<FertilityZone>
+    ): Map<Int, FertilityLevel> {
+        val now = Instant.now()
+        return zones.mapNotNull { zone ->
+            val level =
+                try {
+                    val ranges = actions.fertilityZoneThresholds(user, field, zone.id).npkRanges()
+                    actions.latestReading(user, zone.deviceId)?.let { reading ->
+                        evaluateReadingFertility(reading, now, ranges)
+                    }
+                } catch (exception: CancellationException) {
+                    throw exception
+                } catch (exception: Exception) {
+                    null
+                }
+            level?.let { zone.id to it }
+        }.toMap()
+    }
+
     private fun refreshFertilityZones() {
         fertilityZonesJob?.cancel()
 
@@ -321,6 +348,19 @@ constructor(
                             current
                         }
                     }
+
+                    val levels = zoneLevels(user, field, zones)
+
+                    mutable.update { current ->
+                        if (
+                            current.userId == user &&
+                            current.fieldId == field
+                        ) {
+                            current.copy(zoneLevels = levels)
+                        } else {
+                            current
+                        }
+                    }
                 } catch (exception: CancellationException) {
                     throw exception
                 } catch (exception: Exception) {
@@ -335,6 +375,7 @@ constructor(
                         ) {
                             current.copy(
                                 fertilityZones = emptyList(),
+                                zoneLevels = emptyMap(),
                                 fertilityZonesError = code
                             )
                         } else {
@@ -456,6 +497,7 @@ constructor(
                         current
                     }
                 }
+                refreshFertilityZones()
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
@@ -526,6 +568,7 @@ constructor(
                         current
                     }
                 }
+                refreshFertilityZones()
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
@@ -737,6 +780,7 @@ constructor(
                 readings = emptyList(),
                 download = null,
                 fertilityZones = emptyList(),
+                zoneLevels = emptyMap(),
                 fertilityZonesError = null,
                 thresholdZoneId = null,
                 zoneThresholds = null,

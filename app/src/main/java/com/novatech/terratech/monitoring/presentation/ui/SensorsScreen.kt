@@ -75,7 +75,7 @@ fun SensorsScreen(
                     deviceId = zone.deviceId,
                     name = zone.name,
                     boundary = zone.boundary,
-                    level = null
+                    level = state.zoneLevels[zone.id]
                 )
             }
     } ?: emptyList()

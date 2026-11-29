@@ -10,6 +10,7 @@ import com.novatech.terratech.monitoring.domain.entity.SatelliteImage
 import com.novatech.terratech.monitoring.domain.entity.Recommendation
 import com.novatech.terratech.monitoring.domain.entity.Sensor
 import com.novatech.terratech.monitoring.domain.entity.VegetationComparison
+import com.novatech.terratech.monitoring.domain.valueobject.FertilityLevel
 import java.time.Instant
 
 data class MonitoringState(
@@ -20,6 +21,7 @@ data class MonitoringState(
 
     val fertilityZones: List<FertilityZone> = emptyList(),
     val fertilityZonesError: String? = null,
+    val zoneLevels: Map<Int, FertilityLevel> = emptyMap(),
 
     val thresholdZoneId: Int? = null,
     val zoneThresholds: FertilityZoneThresholds? = null,
