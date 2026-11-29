@@ -106,7 +106,7 @@ fun RegisterSensorContent(
                     value = status,
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("Status") },
+                    label = { Text(stringResource(R.string.sensor_status)) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                     modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = !busy),
                     enabled = !busy,

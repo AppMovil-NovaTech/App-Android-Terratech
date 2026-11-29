@@ -39,6 +39,8 @@ import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import com.novatech.terratech.monitoring.presentation.ui.FieldsScreen
 import com.novatech.terratech.monitoring.presentation.ui.HistoryScreen
 import com.novatech.terratech.monitoring.presentation.ui.SensorScreen
+import com.novatech.terratech.notifications.presentation.state.NotificationPreferencesState
+import com.novatech.terratech.notifications.presentation.ui.NotificationPreferencesContent
 import com.novatech.terratech.ui.theme.TerraTechTheme
 import java.time.Instant
 import java.util.Locale
@@ -122,6 +124,20 @@ class ComposeScreensTest {
         compose.onNodeWithText("ALERT: Soil moisture").assertIsDisplayed()
         compose.onNodeWithText("72.0 % is above the maximum of 70.0 %.").assertIsDisplayed()
         compose.onNodeWithText("Check the excess moisture before you keep irrigating.").assertIsDisplayed()
+    }
+
+    @Test
+    fun notificationChannelsAreInEnglishByDefault() {
+        compose.setContent {
+            TerraTechTheme {
+                NotificationPreferencesContent(
+                    NotificationPreferencesState(message = R.string.notification_preferences_updated),
+                    {},
+                )
+            }
+        }
+        compose.onNodeWithText("Preferences updated").assertIsDisplayed()
+        compose.onNodeWithText("Emergency alerts by SMS to your contact number.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

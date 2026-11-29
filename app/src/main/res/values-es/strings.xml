@@ -394,4 +394,8 @@
     <string name="rec_nutrients_ok_action">Los niveles son adecuados. Mantener el plan de fertilización actual.</string>
     <string name="rec_default_zone">Zona</string>
     <string name="suggested_action">Acción sugerida: %1$s</string>
+    <string name="notification_channel_app_desc">Alertas directas en la barra y panel de notificaciones.</string>
+    <string name="notification_channel_email_desc">Envío de resumen y alertas críticas a tu correo registrado.</string>
+    <string name="notification_channel_sms_desc">Alertas de emergencia por SMS a tu número de contacto.</string>
+    <string name="sensor_status">Estado</string>
 </resources>
