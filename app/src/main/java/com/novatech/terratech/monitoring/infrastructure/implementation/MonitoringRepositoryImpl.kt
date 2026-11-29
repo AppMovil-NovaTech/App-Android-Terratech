@@ -26,6 +26,7 @@ import com.novatech.terratech.monitoring.infrastructure.remote.dto.LatestDto
 import kotlinx.coroutines.flow.firstOrNull
 import com.novatech.terratech.monitoring.infrastructure.remote.dto.UpdateFertilityZoneThresholdsDto
 import java.time.Instant
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.map
 
 class MonitoringRepositoryImpl(
@@ -265,6 +266,8 @@ class MonitoringRepositoryImpl(
                 val remoteWebhooks =
                     try {
                         apiCall { api.webhookRecommendations(fieldId = fieldId, deviceId = null) }
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
                     } catch (_: Exception) {
                         emptyList()
                     }

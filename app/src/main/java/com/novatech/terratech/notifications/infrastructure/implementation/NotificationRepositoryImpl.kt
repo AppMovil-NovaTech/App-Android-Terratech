@@ -7,6 +7,7 @@ import com.novatech.terratech.notifications.domain.repository.NotificationReposi
 import com.novatech.terratech.notifications.infrastructure.mapper.NotificationMapper
 import com.novatech.terratech.notifications.infrastructure.remote.NotificationApi
 import com.novatech.terratech.notifications.infrastructure.remote.dto.CreateNotificationDto
+import kotlinx.coroutines.CancellationException
 
 class NotificationRepositoryImpl(
     private val api: NotificationApi,
@@ -22,6 +23,8 @@ class NotificationRepositoryImpl(
         }
         val remoteItems = try {
             apiCall { api.getNotifications(profileId) }.map { NotificationMapper.toDomain(it) }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (exception: Exception) {
             // Offline: keep what was already loaded; with nothing loaded, surface the error instead of fake data.
             if (cachedNotifications.isEmpty()) throw exception
@@ -36,6 +39,8 @@ class NotificationRepositoryImpl(
     override suspend fun markAsRead(notificationId: Int): Boolean {
         try {
             apiCall { api.markAsRead(notificationId) }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (_: Exception) {
             // Keep local state updated even if offline
         }
@@ -66,6 +71,8 @@ class NotificationRepositoryImpl(
                     )
                 )
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (_: Exception) {
             null
         }

@@ -16,6 +16,7 @@ import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -68,6 +69,8 @@ class SessionStore(private val context: Context) {
                 storedSession.token,
                 Instant.parse(storedSession.expiresAt),
             )
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (exception: Exception) {
             clear()
             null

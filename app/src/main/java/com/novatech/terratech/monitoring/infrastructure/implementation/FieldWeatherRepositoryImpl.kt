@@ -7,6 +7,7 @@ import com.novatech.terratech.monitoring.domain.repository.FieldWeatherRepositor
 import com.novatech.terratech.monitoring.infrastructure.mapper.domain
 import com.novatech.terratech.monitoring.infrastructure.mapper.row
 import com.novatech.terratech.monitoring.infrastructure.remote.MonitoringApi
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -47,6 +48,8 @@ class FieldWeatherRepositoryImpl(
                     Result.failure(Exception("Error al obtener clima: HTTP " + response.code()))
                 }
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (exception: Exception) {
             if (cached != null) {
                 Result.success(cached.domain(isOffline = true))
