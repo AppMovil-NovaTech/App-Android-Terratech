@@ -33,6 +33,7 @@ import com.novatech.terratech.iam.presentation.ui.AccountScreen
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 import com.novatech.terratech.monitoring.domain.entity.Field
 import com.novatech.terratech.monitoring.domain.entity.Reading
+import com.novatech.terratech.monitoring.presentation.component.FertilityThresholdAlertsCard
 import com.novatech.terratech.monitoring.presentation.component.FertilityZoneThresholdsContent
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import com.novatech.terratech.monitoring.presentation.ui.FieldsScreen
@@ -110,6 +111,17 @@ class ComposeScreensTest {
         compose.onNodeWithText("Soil moisture minimum").performTextReplacement("abc")
         compose.onNodeWithText("Save thresholds").performScrollTo().performClick()
         compose.onNodeWithText("Enter valid numbers.").assertIsDisplayed()
+    }
+
+    @Test
+    fun zoneAlertIsInEnglishByDefault() {
+        val thresholds = FertilityZoneThresholds(1, 25.0, 70.0, 20.0, 40.0, 15.0, 30.0, 30.0, 50.0)
+        val now = Instant.now()
+        val reading = Reading(1, 1, now, 72.0, 24.0, 30.0, 20.0, 40.0, "SENSOR")
+        compose.setContent { TerraTechTheme { FertilityThresholdAlertsCard(reading, thresholds, now) } }
+        compose.onNodeWithText("ALERT: Soil moisture").assertIsDisplayed()
+        compose.onNodeWithText("72.0 % is above the maximum of 70.0 %.").assertIsDisplayed()
+        compose.onNodeWithText("Check the excess moisture before you keep irrigating.").assertIsDisplayed()
     }
 
     @Test

@@ -346,4 +346,26 @@
     <string name="save_thresholds">Guardar umbrales</string>
     <string name="reset_thresholds">Restablecer valores</string>
     <string name="close_thresholds">Cerrar configuración</string>
+    <string name="zone_alerts_title">Alertas de la zona</string>
+    <string name="zone_alerts_no_reading">No hay lecturas disponibles del sensor asociado. Las alertas se mostrarán cuando existan mediciones.</string>
+    <string name="zone_alerts_stale">La última lectura tiene más de 30 minutos. No se mostrará como una alerta actual.</string>
+    <string name="zone_alerts_ok">Los valores se encuentran dentro de los umbrales configurados.</string>
+    <string name="zone_alert_title">ALERTA: %1$s</string>
+    <string name="zone_alert_above">%1$s %2$s supera el máximo de %3$s %2$s.</string>
+    <string name="zone_alert_below">%1$s %2$s está por debajo del mínimo de %3$s %2$s.</string>
+    <string name="zone_advice_moisture_low">Revisa la humedad del suelo y evalúa el riego.</string>
+    <string name="zone_advice_moisture_high">Revisa el exceso de humedad antes de continuar el riego.</string>
+    <string name="zone_advice_nitrogen_low">Revisa el nivel de nitrógeno y el plan de fertilización.</string>
+    <string name="zone_advice_nitrogen_high">Revisa el exceso de nitrógeno antes de fertilizar.</string>
+    <string name="zone_advice_phosphorus_low">Revisa el nivel de fósforo del suelo.</string>
+    <string name="zone_advice_phosphorus_high">Revisa el exceso de fósforo antes de fertilizar.</string>
+    <string name="zone_advice_potassium_low">Revisa el nivel de potasio del suelo.</string>
+    <string name="zone_advice_potassium_high">Revisa el exceso de potasio antes de fertilizar.</string>
+    <string name="fertility_zone_count">Zonas de fertilidad: %1$d</string>
+    <string name="configure_thresholds">Configurar umbrales</string>
+    <string name="selected_zone">Zona seleccionada: %1$s</string>
+    <string name="zone_thresholds_heading">Umbrales de la zona %1$d</string>
+    <string name="thresholds_load_failed">No se pudieron cargar los umbrales.</string>
+    <string name="zone_select_sensor">Selecciona el sensor asociado a esta zona para consultar sus alertas.</string>
+    <string name="fertility_zones_error">No se pudieron cargar las zonas de fertilidad: %1$s</string>
 </resources>

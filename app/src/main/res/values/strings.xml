@@ -346,4 +346,26 @@
     <string name="save_thresholds">Save thresholds</string>
     <string name="reset_thresholds">Reset values</string>
     <string name="close_thresholds">Close settings</string>
+    <string name="zone_alerts_title">Zone alerts</string>
+    <string name="zone_alerts_no_reading">There are no readings from the linked sensor yet. Alerts will appear once measurements arrive.</string>
+    <string name="zone_alerts_stale">The latest reading is more than 30 minutes old, so it is not shown as a current alert.</string>
+    <string name="zone_alerts_ok">Values are within the configured thresholds.</string>
+    <string name="zone_alert_title">ALERT: %1$s</string>
+    <string name="zone_alert_above">%1$s %2$s is above the maximum of %3$s %2$s.</string>
+    <string name="zone_alert_below">%1$s %2$s is below the minimum of %3$s %2$s.</string>
+    <string name="zone_advice_moisture_low">Check the soil moisture and consider irrigating.</string>
+    <string name="zone_advice_moisture_high">Check the excess moisture before you keep irrigating.</string>
+    <string name="zone_advice_nitrogen_low">Check the nitrogen level and the fertilization plan.</string>
+    <string name="zone_advice_nitrogen_high">Check the excess nitrogen before fertilizing.</string>
+    <string name="zone_advice_phosphorus_low">Check the soil phosphorus level.</string>
+    <string name="zone_advice_phosphorus_high">Check the excess phosphorus before fertilizing.</string>
+    <string name="zone_advice_potassium_low">Check the soil potassium level.</string>
+    <string name="zone_advice_potassium_high">Check the excess potassium before fertilizing.</string>
+    <string name="fertility_zone_count">Fertility zones: %1$d</string>
+    <string name="configure_thresholds">Configure thresholds</string>
+    <string name="selected_zone">Selected zone: %1$s</string>
+    <string name="zone_thresholds_heading">Thresholds for zone %1$d</string>
+    <string name="thresholds_load_failed">The thresholds could not be loaded.</string>
+    <string name="zone_select_sensor">Select the sensor linked to this zone to see its alerts.</string>
+    <string name="fertility_zones_error">Could not load the fertility zones: %1$s</string>
 </resources>

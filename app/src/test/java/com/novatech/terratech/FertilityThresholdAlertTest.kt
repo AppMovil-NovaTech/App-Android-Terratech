@@ -4,6 +4,7 @@ package com.novatech.terratech
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 import com.novatech.terratech.monitoring.domain.entity.Reading
 import com.novatech.terratech.monitoring.domain.entity.evaluateThresholds
+import com.novatech.terratech.monitoring.domain.valueobject.SoilParameter
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -40,7 +41,7 @@ class FertilityThresholdAlertTest {
         val alerts = reading.evaluateThresholds(thresholds)
 
         assertEquals(1, alerts.size)
-        assertEquals("Humedad", alerts.first().parameter)
+        assertEquals(SoilParameter.MOISTURE, alerts.first().parameter)
         assertTrue(alerts.first().aboveMaximum)
         assertEquals(70.0, alerts.first().limit, 0.0)
     }
@@ -81,5 +82,10 @@ class FertilityThresholdAlertTest {
         val alerts = reading.evaluateThresholds(thresholds)
 
         assertEquals(3, alerts.size)
+        assertEquals(
+            listOf(SoilParameter.NITROGEN, SoilParameter.PHOSPHORUS, SoilParameter.POTASSIUM),
+            alerts.map { it.parameter },
+        )
+        assertEquals(listOf(false, true, true), alerts.map { it.aboveMaximum })
     }
 }
