@@ -57,7 +57,4 @@ interface MonitoringDao {
 
     @Upsert
     suspend fun putRecommendations(rows: List<RecommendationRow>)
-
-    @Query("DELETE FROM recommendations WHERE userId=:user")
-    suspend fun clearRecommendations(user: Int)
 }

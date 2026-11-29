@@ -32,9 +32,16 @@ import com.novatech.terratech.core.presentation.ui.TerraTechNavHost
 import com.novatech.terratech.iam.domain.entity.Session
 import com.novatech.terratech.inventory.presentation.navigation.InventoryNavigationActions
 import com.novatech.terratech.inventory.presentation.state.InventoryState
+import com.novatech.terratech.monitoring.application.usecase.CompareVegetationPeriod
+import com.novatech.terratech.monitoring.application.usecase.GetFieldWeather
+import com.novatech.terratech.monitoring.application.usecase.GetSatelliteImage
 import com.novatech.terratech.monitoring.domain.entity.Field
+import com.novatech.terratech.monitoring.domain.entity.FieldWeather
 import com.novatech.terratech.monitoring.domain.entity.Reading
+import com.novatech.terratech.monitoring.domain.entity.SatelliteImage
 import com.novatech.terratech.monitoring.domain.entity.Sensor
+import com.novatech.terratech.monitoring.domain.repository.FieldWeatherRepository
+import com.novatech.terratech.monitoring.domain.repository.SatelliteImageRepository
 import com.novatech.terratech.monitoring.presentation.navigation.FieldSensorsDestination
 import com.novatech.terratech.monitoring.presentation.navigation.FieldsDestination
 import com.novatech.terratech.monitoring.presentation.navigation.HistoryDestination
@@ -42,6 +49,7 @@ import com.novatech.terratech.monitoring.presentation.navigation.MonitoringNavig
 import com.novatech.terratech.monitoring.presentation.navigation.ReadingDestination
 import com.novatech.terratech.monitoring.presentation.navigation.SensorDestination
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
+import com.novatech.terratech.monitoring.presentation.viewmodel.FieldInsightsViewModel
 import com.novatech.terratech.notifications.application.usecase.NotificationActions
 import com.novatech.terratech.notifications.domain.entity.NotificationItem
 import com.novatech.terratech.notifications.domain.entity.NotificationPreferences
@@ -54,6 +62,7 @@ import com.novatech.terratech.profile.presentation.navigation.ProfileDestination
 import com.novatech.terratech.profile.presentation.navigation.ProfileNavigationActions
 import com.novatech.terratech.profile.presentation.state.ProfileState
 import com.novatech.terratech.ui.theme.TerraTechTheme
+import java.io.IOException
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -111,6 +120,25 @@ class NavigationGraphTest {
         )
         val notificationsViewModel = NotificationsViewModel(notificationActions)
         val preferencesViewModel = NotificationPreferencesViewModel(notificationActions)
+        val insightsViewModel =
+            FieldInsightsViewModel(
+                GetFieldWeather(
+                    object : FieldWeatherRepository {
+                        override suspend fun getWeather(fieldId: Int, forceRefresh: Boolean) =
+                            Result.failure<FieldWeather>(IOException("Weather is outside this navigation test"))
+                    }
+                ),
+                GetSatelliteImage(
+                    object : SatelliteImageRepository {
+                        override suspend fun getLatestImage(fieldId: Int, forceRefresh: Boolean) =
+                            Result.failure<SatelliteImage>(IOException("Satellite is outside this navigation test"))
+
+                        override suspend fun getImageByDate(fieldId: Int, targetDate: String) =
+                            Result.failure<SatelliteImage>(IOException("Satellite is outside this navigation test"))
+                    }
+                ),
+                CompareVegetationPeriod(),
+            )
         compose.setContent {
             key(userId) {
                 val context = LocalContext.current
@@ -153,6 +181,7 @@ class NavigationGraphTest {
                             profileState = profileState,
                             monitoringState = monitoringState,
                             monitoringActions = monitoringActions,
+                            insightsViewModel = insightsViewModel,
                             inventoryState = InventoryState(),
                             inventoryActions = InventoryNavigationActions({}, {}, {}, { _, _ -> }),
                             profileActions = profileActions,
