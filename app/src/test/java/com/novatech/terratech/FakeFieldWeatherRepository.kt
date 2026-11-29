@@ -4,13 +4,10 @@ import com.novatech.terratech.monitoring.domain.entity.CombinedRecommendation
 import com.novatech.terratech.monitoring.domain.entity.FieldWeather
 import com.novatech.terratech.monitoring.domain.repository.FieldWeatherRepository
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.flow.flowOf
 
 /** Holds each field's weather call open until the test completes it. */
 class FakeFieldWeatherRepository : FieldWeatherRepository {
     val pending = mutableMapOf<Int, CompletableDeferred<Unit>>()
-
-    override fun weather(fieldId: Int) = flowOf<FieldWeather?>(null)
 
     override suspend fun getWeather(fieldId: Int, forceRefresh: Boolean): Result<FieldWeather> {
         pending.getOrPut(fieldId) { CompletableDeferred() }.await()

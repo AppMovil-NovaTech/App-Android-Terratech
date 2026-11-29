@@ -8,8 +8,6 @@ import com.novatech.terratech.monitoring.infrastructure.mapper.domain
 import com.novatech.terratech.monitoring.infrastructure.mapper.row
 import com.novatech.terratech.monitoring.infrastructure.remote.MonitoringApi
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 class FieldWeatherRepositoryImpl(
     private val api: MonitoringApi,
@@ -17,9 +15,6 @@ class FieldWeatherRepositoryImpl(
     private val cacheDurationMs: Long = 3 * 60 * 60 * 1000L,
 ) : FieldWeatherRepository {
     private val dao = db.dao()
-
-    override fun weather(fieldId: Int): Flow<FieldWeather?> =
-        dao.weather(fieldId).map { row -> row?.domain(isOffline = true) }
 
     override suspend fun getWeather(fieldId: Int, forceRefresh: Boolean): Result<FieldWeather> {
         val cached = dao.findWeather(fieldId)

@@ -8,17 +8,12 @@ import com.novatech.terratech.monitoring.infrastructure.mapper.domain
 import com.novatech.terratech.monitoring.infrastructure.mapper.row
 import com.novatech.terratech.monitoring.infrastructure.remote.MonitoringApi
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 class SatelliteImageRepositoryImpl(
     private val api: MonitoringApi,
     private val db: TerraDatabase,
 ) : SatelliteImageRepository {
     private val dao = db.dao()
-
-    override fun latestImage(fieldId: Int): Flow<SatelliteImage?> =
-        dao.latestImage(fieldId).map { row -> row?.domain(isOffline = true) }
 
     override suspend fun getLatestImage(fieldId: Int, forceRefresh: Boolean): Result<SatelliteImage> {
         val cached = dao.findLatestImage(fieldId)
