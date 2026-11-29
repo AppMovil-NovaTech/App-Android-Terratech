@@ -11,11 +11,12 @@ import androidx.compose.ui.unit.dp
 import com.novatech.terratech.R
 import com.novatech.terratech.core.presentation.component.PageTitle
 import com.novatech.terratech.core.presentation.component.PrimaryButton
-import com.novatech.terratech.monitoring.presentation.state.MonitoringState
+import com.novatech.terratech.monitoring.presentation.state.FieldInsightsState
 
 @Composable
 fun VegetationComparisonScreen(
-    monitoringState: MonitoringState,
+    fieldName: String?,
+    insights: FieldInsightsState,
     onBack: () -> Unit,
     onCompare: (String, String) -> Unit,
 ) {
@@ -27,12 +28,12 @@ fun VegetationComparisonScreen(
         item {
             PageTitle(
                 stringResource(R.string.vegetation_comparison_title),
-                monitoringState.selectedField?.name,
+                fieldName,
             )
         }
         item {
             VegetationComparisonContent(
-                monitoringState = monitoringState,
+                insights = insights,
                 onCompare = onCompare,
             )
         }

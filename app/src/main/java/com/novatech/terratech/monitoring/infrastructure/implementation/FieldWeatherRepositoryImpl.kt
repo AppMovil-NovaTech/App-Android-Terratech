@@ -7,8 +7,7 @@ import com.novatech.terratech.monitoring.domain.repository.FieldWeatherRepositor
 import com.novatech.terratech.monitoring.infrastructure.mapper.domain
 import com.novatech.terratech.monitoring.infrastructure.mapper.row
 import com.novatech.terratech.monitoring.infrastructure.remote.MonitoringApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.CancellationException
 
 class FieldWeatherRepositoryImpl(
     private val api: MonitoringApi,
@@ -16,9 +15,6 @@ class FieldWeatherRepositoryImpl(
     private val cacheDurationMs: Long = 3 * 60 * 60 * 1000L,
 ) : FieldWeatherRepository {
     private val dao = db.dao()
-
-    override fun weather(fieldId: Int): Flow<FieldWeather?> =
-        dao.weather(fieldId).map { row -> row?.domain(isOffline = true) }
 
     override suspend fun getWeather(fieldId: Int, forceRefresh: Boolean): Result<FieldWeather> {
         val cached = dao.findWeather(fieldId)
@@ -47,6 +43,8 @@ class FieldWeatherRepositoryImpl(
                     Result.failure(Exception("Error al obtener clima: HTTP " + response.code()))
                 }
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (exception: Exception) {
             if (cached != null) {
                 Result.success(cached.domain(isOffline = true))

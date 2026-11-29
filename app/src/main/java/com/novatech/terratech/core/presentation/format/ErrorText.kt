@@ -34,6 +34,7 @@ fun errorText(code: String): String =
             "READING_NOT_FOUND",
             "RESOURCE_NOT_FOUND" -> R.string.error_missing
             "DEVICE_NOT_FOUND" -> R.string.error_sensor_not_found
+            "SATELLITE_NOT_FOUND" -> R.string.no_satellite_image
             else -> R.string.error_generic
         }
     )
