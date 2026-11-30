@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.novatech.terratech.R
+import com.novatech.terratech.core.presentation.format.errorText
 import com.novatech.terratech.core.presentation.component.EmptyCard
 import com.novatech.terratech.core.presentation.component.FarmCard
 import com.novatech.terratech.core.presentation.component.PageTitle
@@ -197,7 +198,7 @@ fun SensorsScreen(
             // US13: cantidad de zonas de fertilidad
             item {
                 Text(
-                    text = "Fertility zones: ${zones.size}",
+                    text = stringResource(R.string.fertility_zone_count, zones.size),
                     style = MaterialTheme.typography.titleSmall
                 )
             }
@@ -216,7 +217,7 @@ fun SensorsScreen(
                     )
 
                     PrimaryButton(
-                        "Configurar umbrales",
+                        stringResource(R.string.configure_thresholds),
                         !state.thresholdsBusy
                     ) {
                         selectedZoneName = zone.name
@@ -228,7 +229,7 @@ fun SensorsScreen(
             selectedZoneName?.let { zoneName ->
                 item {
                     Text(
-                        text = "Selected zone: $zoneName",
+                        text = stringResource(R.string.selected_zone, zoneName),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -239,7 +240,7 @@ fun SensorsScreen(
 
                 item {
                     Text(
-                        text = "Umbrales de la zona $zoneId",
+                        text = stringResource(R.string.zone_thresholds_heading, zoneId),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -252,15 +253,15 @@ fun SensorsScreen(
 
                         Text(
                             text = if (state.thresholdsBusy) {
-                                "Cargando umbrales..."
+                                stringResource(R.string.loading)
                             } else {
-                                "No se pudieron cargar los umbrales."
+                                stringResource(R.string.thresholds_load_failed)
                             }
                         )
 
                         state.thresholdsError?.let { error ->
                             Text(
-                                text = "Error: $error",
+                                text = errorText(error),
                                 color = MaterialTheme.colorScheme.error
                             )
                         }
@@ -306,8 +307,7 @@ fun SensorsScreen(
 
                             FarmCard {
                                 Text(
-                                    text = "Selecciona el sensor asociado " +
-                                        "a esta zona para consultar sus alertas.",
+                                    text = stringResource(R.string.zone_select_sensor),
                                     color = Muted
                                 )
                             }
@@ -329,7 +329,7 @@ fun SensorsScreen(
 
                 item {
                     Text(
-                        text = "Error loading fertility zones: $error",
+                        text = stringResource(R.string.fertility_zones_error, errorText(error)),
                         color = MaterialTheme.colorScheme.error
                     )
                 }

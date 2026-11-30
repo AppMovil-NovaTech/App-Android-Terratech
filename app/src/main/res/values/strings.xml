@@ -1,7 +1,6 @@
 
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">TerraTech</string>
-    <string name="tagline">Your land, connected</string>
     <string name="login">Sign in</string>
     <string name="register">Create account</string>
     <string name="welcome">Welcome back</string>
@@ -12,7 +11,6 @@
     <string name="confirmation">Confirm password</string>
     <string name="no_account">New to TerraTech? Create an account</string>
     <string name="have_account">Already have an account? Sign in</string>
-    <string name="registered">Your account is ready.</string>
     <string name="home">Home</string>
     <string name="fields">Fields</string>
     <string name="profile">Profile</string>
@@ -26,7 +24,6 @@
     <string name="field_name">Field name</string>
     <string name="crop">Crop</string>
     <string name="area_ha">Area (hectares)</string>
-    <string name="soil">Soil type</string>
     <string name="latitude">Latitude</string>
     <string name="longitude">Longitude</string>
     <string name="save">Save</string>
@@ -48,7 +45,6 @@
     <string name="phosphorus">Phosphorus</string>
     <string name="potassium">Potassium</string>
     <string name="simulated">SIMULATED · demonstration data</string>
-    <string name="old_data">Reading older than 30 minutes</string>
     <string name="old_data_elapsed">Reading older than 30 minutes (%1$s ago)</string>
     <string name="battery_level">Battery: %1$d%%</string>
     <string name="sensor_field_meta">Sensor %1$s · Field #%2$d</string>
@@ -79,13 +75,9 @@
     <string name="logout">Sign out</string>
     <string name="logout_title">Sign out of TerraTech?</string>
     <string name="logout_body">Private saved data will be removed from this device.</string>
-    <string name="required">Required fields</string>
-    <string name="show_password">Show password</string>
-    <string name="hide_password">Hide password</string>
     <string name="reading_id">Reading #%1$d</string>
     <string name="range_download">Download this range</string>
     <string name="loading">Loading…</string>
-    <string name="error_title">We couldn’t complete that action</string>
     <string name="session_expired">Your session expired. Sign in again to refresh. Saved data remains available.</string>
     <string name="reauth">Sign in again</string>
     <string name="error_email">Enter a valid email address.</string>
@@ -107,11 +99,7 @@
     <string name="chart_description">Indicator trend. Exact readings are listed below.</string>
     <string name="latest_reading">Latest reading</string>
     <string name="sync_status">Data saved locally</string>
-    <string name="reading_time">Date and time</string>
-    <string name="source">Source</string>
     <string name="units_note" formatted="false">N/P/K in ppm · temperature in °C · moisture in %</string>
-    <string name="use_profile">Go to profile</string>
-    <string name="sensor_registered">Sensor registered</string>
     <string name="reading_count">Readings: %1$d</string>
     <string name="step_of">Step %1$d of %2$d</string>
     <string name="continue_action">Continue</string>
@@ -119,7 +107,6 @@
     <string name="field_step_details">Details</string>
     <string name="field_step_map">Map</string>
     <string name="field_step_review">Review</string>
-    <string name="field_details_help">Give your field a name you recognize. We will mark its location next.</string>
     <string name="field_name_example">For example: North field</string>
     <string name="field_name_help">At least 2 characters. You can use your usual name.</string>
     <string name="crop_example">For example: potatoes, grapes or avocado</string>
@@ -145,7 +132,6 @@
     <string name="map_manual">Enter coordinates instead</string>
     <string name="map_use_coordinates">Use this point</string>
     <string name="map_not_configured">Map unavailable on this build. You can enter coordinates below.</string>
-    <string name="field_review_help">Check your field before saving. You can go back without losing your progress.</string>
     <string name="map_boundary_saved">The boundary and area will be saved with your field. This is an estimate, not a cadastral survey.</string>
     <string name="map_pin_saved">The location and area you entered will be saved.</string>
     <string name="auth_login_tab">Sign in</string>
@@ -200,7 +186,6 @@
     <string name="fertility_legend_optimal" formatted="false">Green: above 60% · Maintain the current plan</string>
     <string name="fertility_legend_moderate" formatted="false">Yellow: 30% to 60% · Monitor in 12 hours</string>
     <string name="fertility_legend_critical" formatted="false">Red: below 30% · Assess irrigation and fertilization in 2 hours</string>
-    <string name="fertility_geo_limit">Geographic fertility zones cannot be drawn yet: the available sensor records do not contain their position within the field.</string>
 
     <!-- General alerts, weather and satellite features -->
     <string name="alert_thresholds">Agricultural alert thresholds</string>
@@ -321,8 +306,6 @@
     <string name="notifications_filter_alerts">Alerts</string>
     <string name="notifications_filter_reviews">Reviews</string>
     <string name="notifications_empty">No notifications in this category.</string>
-    <string name="notification_view_review">View review</string>
-    <string name="notification_reply">Reply</string>
     <string name="notification_preferences_types">Alert types</string>
     <string name="notification_pref_humidity">Low moisture alerts</string>
     <string name="notification_pref_humidity_desc">Receive alerts when moisture drops below threshold.</string>
@@ -337,4 +320,66 @@
     <string name="notification_channel_email">Email notifications</string>
     <string name="notification_channel_sms">SMS text messages</string>
     <string name="notification_preferences_updated">Preferences updated</string>
+    <string name="zone_thresholds_title">Threshold settings</string>
+    <string name="threshold_section">%1$s (%2$s)</string>
+    <string name="threshold_minimum">%1$s minimum</string>
+    <string name="threshold_maximum">%1$s maximum</string>
+    <string name="thresholds_invalid_number">Enter valid numbers.</string>
+    <string name="thresholds_invalid_range">Each minimum must be lower than its maximum. Moisture must be between 0 and 100.</string>
+    <string name="save_thresholds">Save thresholds</string>
+    <string name="reset_thresholds">Reset values</string>
+    <string name="close_thresholds">Close settings</string>
+    <string name="zone_alerts_title">Zone alerts</string>
+    <string name="zone_alerts_no_reading">There are no readings from the linked sensor yet. Alerts will appear once measurements arrive.</string>
+    <string name="zone_alerts_stale">The latest reading is more than 30 minutes old, so it is not shown as a current alert.</string>
+    <string name="zone_alerts_ok">Values are within the configured thresholds.</string>
+    <string name="zone_alert_title">ALERT: %1$s</string>
+    <string name="zone_alert_above">%1$s %2$s is above the maximum of %3$s %2$s.</string>
+    <string name="zone_alert_below">%1$s %2$s is below the minimum of %3$s %2$s.</string>
+    <string name="zone_advice_moisture_low">Check the soil moisture and consider irrigating.</string>
+    <string name="zone_advice_moisture_high">Check the excess moisture before you keep irrigating.</string>
+    <string name="zone_advice_nitrogen_low">Check the nitrogen level and the fertilization plan.</string>
+    <string name="zone_advice_nitrogen_high">Check the excess nitrogen before fertilizing.</string>
+    <string name="zone_advice_phosphorus_low">Check the soil phosphorus level.</string>
+    <string name="zone_advice_phosphorus_high">Check the excess phosphorus before fertilizing.</string>
+    <string name="zone_advice_potassium_low">Check the soil potassium level.</string>
+    <string name="zone_advice_potassium_high">Check the excess potassium before fertilizing.</string>
+    <string name="fertility_zone_count">Fertility zones: %1$d</string>
+    <string name="configure_thresholds">Configure thresholds</string>
+    <string name="selected_zone">Selected zone: %1$s</string>
+    <string name="zone_thresholds_heading">Thresholds for zone %1$d</string>
+    <string name="thresholds_load_failed">The thresholds could not be loaded.</string>
+    <string name="zone_select_sensor">Select the sensor linked to this zone to see its alerts.</string>
+    <string name="fertility_zones_error">Could not load the fertility zones: %1$s</string>
+    <string name="rec_watering_urgent_title">Urgent irrigation – zone %1$s</string>
+    <string name="rec_watering_urgent_message">Current moisture is %1$.1f%%, below the minimum threshold of %2$.1f%%.</string>
+    <string name="rec_watering_urgent_action">Start irrigating zone %1$s for 25 minutes.</string>
+    <string name="rec_watering_suspend_title">Stop irrigation – zone %1$s</string>
+    <string name="rec_watering_suspend_message">Reported moisture is %1$.1f%%, above the recommended maximum of %2$.1f%%.</string>
+    <string name="rec_watering_suspend_action">Stop irrigating to prevent root rot.</string>
+    <string name="rec_watering_optimal_title">Optimal moisture level</string>
+    <string name="rec_watering_optimal_message">Zone %1$s reports %2$.1f%% moisture (optimal range: %3$.1f%% – %4$.1f%%).</string>
+    <string name="rec_watering_optimal_action">No irrigation is needed right now.</string>
+    <string name="rec_nutrients_multiple_title">Multiple nutrient deficiency – zone %1$s</string>
+    <string name="rec_nutrients_multiple_message">Detected values: N=%1$.1f ppm, P=%2$.1f ppm, K=%3$.1f ppm.</string>
+    <string name="rec_nutrients_multiple_action" tools:ignore="TypographyDashes">Apply 12 kg/ha of NPK 20-20-20 as a priority.</string>
+    <string name="rec_nitrogen_low_title">Nitrogen deficiency – zone %1$s</string>
+    <string name="rec_nitrogen_low_message">Low nitrogen level (%1$.1f ppm). Optimal range: 20–40 ppm.</string>
+    <string name="rec_nitrogen_low_action" tools:ignore="TypographyDashes">Apply 8 kg/ha of nitrogen (urea 46-0-0) to zone %1$s.</string>
+    <string name="rec_phosphorus_low_title">Phosphorus deficiency – zone %1$s</string>
+    <string name="rec_phosphorus_low_message">Low phosphorus level (%1$.1f ppm). Optimal range: 15–30 ppm.</string>
+    <string name="rec_phosphorus_low_action">Apply a phosphorus-rich fertilizer (DAP / superphosphate).</string>
+    <string name="rec_potassium_low_title">Potassium deficiency – zone %1$s</string>
+    <string name="rec_potassium_low_message">Low potassium level (%1$.1f ppm). Optimal range: 30–50 ppm.</string>
+    <string name="rec_potassium_low_action">Apply potassium nitrate or potassium chloride.</string>
+    <string name="rec_nutrients_ok_title">Adequate nutrients – zone %1$s</string>
+    <string name="rec_nutrients_ok_message">Current levels: N=%1$.1f ppm, P=%2$.1f ppm, K=%3$.1f ppm.</string>
+    <string name="rec_nutrients_ok_action">Levels are adequate. Keep the current fertilization plan.</string>
+    <string name="rec_default_zone">Zone</string>
+    <string name="suggested_action">Suggested action: %1$s</string>
+    <string name="notification_channel_app_desc">Alerts straight in the status bar and notification panel.</string>
+    <string name="notification_channel_email_desc">A summary and critical alerts sent to your registered email.</string>
+    <string name="notification_channel_sms_desc">Emergency alerts by SMS to your contact number.</string>
+    <string name="sensor_status">Status</string>
+    <string name="automatic_recommendations">Automatic recommendations</string>
 </resources>

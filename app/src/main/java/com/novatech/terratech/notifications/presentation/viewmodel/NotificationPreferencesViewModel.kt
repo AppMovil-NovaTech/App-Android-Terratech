@@ -2,6 +2,7 @@ package com.novatech.terratech.notifications.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.novatech.terratech.R
 import com.novatech.terratech.notifications.application.usecase.NotificationActions
 import com.novatech.terratech.notifications.domain.entity.NotificationPreferences
 import com.novatech.terratech.notifications.presentation.state.NotificationPreferencesState
@@ -42,7 +43,7 @@ class NotificationPreferencesViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 actions.savePreferences(preferences)
-                _state.update { it.copy(message = "Preferencias actualizadas") }
+                _state.update { it.copy(message = R.string.notification_preferences_updated) }
             } catch (e: Exception) {
                 _state.update { it.copy(error = e.localizedMessage) }
             }

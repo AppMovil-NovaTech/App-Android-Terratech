@@ -1,13 +1,12 @@
-
 package com.novatech.terratech.monitoring.domain.entity
 
+import com.novatech.terratech.monitoring.domain.valueobject.SoilParameter
+
 data class FertilityThresholdAlert(
-    val parameter: String,
+    val parameter: SoilParameter,
     val currentValue: Double,
     val limit: Double,
-    val unit: String,
     val aboveMaximum: Boolean,
-    val recommendation: String
 )
 
 fun Reading.evaluateThresholds(
@@ -17,80 +16,24 @@ fun Reading.evaluateThresholds(
     val alerts = mutableListOf<FertilityThresholdAlert>()
 
     fun check(
-        parameter: String,
+        parameter: SoilParameter,
         value: Double,
         minimum: Double,
         maximum: Double,
-        unit: String,
-        lowRecommendation: String,
-        highRecommendation: String
     ) {
         if (!value.isFinite()) return
 
         if (value < minimum) {
-            alerts.add(
-                FertilityThresholdAlert(
-                    parameter = parameter,
-                    currentValue = value,
-                    limit = minimum,
-                    unit = unit,
-                    aboveMaximum = false,
-                    recommendation = lowRecommendation
-                )
-            )
+            alerts.add(FertilityThresholdAlert(parameter, value, minimum, aboveMaximum = false))
         } else if (value > maximum) {
-            alerts.add(
-                FertilityThresholdAlert(
-                    parameter = parameter,
-                    currentValue = value,
-                    limit = maximum,
-                    unit = unit,
-                    aboveMaximum = true,
-                    recommendation = highRecommendation
-                )
-            )
+            alerts.add(FertilityThresholdAlert(parameter, value, maximum, aboveMaximum = true))
         }
     }
 
-    check(
-        "Humedad",
-        moisturePercent,
-        thresholds.moistureMin,
-        thresholds.moistureMax,
-        "%",
-        "Revisar la humedad del suelo y evaluar el riego.",
-        "Revisar el exceso de humedad antes de continuar el riego."
-    )
-
-    check(
-        "Nitrogeno",
-        nitrogenPpm,
-        thresholds.nitrogenMin,
-        thresholds.nitrogenMax,
-        "ppm",
-        "Revisar el nivel de nitrogeno y el plan de fertilizacion.",
-        "Revisar el exceso de nitrogeno antes de fertilizar."
-    )
-
-    check(
-        "Fosforo",
-        phosphorusPpm,
-        thresholds.phosphorusMin,
-        thresholds.phosphorusMax,
-        "ppm",
-        "Revisar el nivel de fosforo del suelo.",
-        "Revisar el exceso de fosforo antes de fertilizar."
-    )
-
-    check(
-        "Potasio",
-        potassiumPpm,
-        thresholds.potassiumMin,
-        thresholds.potassiumMax,
-        "ppm",
-        "Revisar el nivel de potasio del suelo.",
-        "Revisar el exceso de potasio antes de fertilizar."
-    )
+    check(SoilParameter.MOISTURE, moisturePercent, thresholds.moistureMin, thresholds.moistureMax)
+    check(SoilParameter.NITROGEN, nitrogenPpm, thresholds.nitrogenMin, thresholds.nitrogenMax)
+    check(SoilParameter.PHOSPHORUS, phosphorusPpm, thresholds.phosphorusMin, thresholds.phosphorusMax)
+    check(SoilParameter.POTASSIUM, potassiumPpm, thresholds.potassiumMin, thresholds.potassiumMax)
 
     return alerts
 }

@@ -35,7 +35,7 @@ fun NotificationPreferencesContent(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         state.message?.let {
-            Pill(it)
+            Pill(stringResource(it))
         }
 
         FarmCard {
@@ -93,7 +93,7 @@ fun NotificationPreferencesContent(
 
             PreferenceToggleRow(
                 title = stringResource(R.string.notification_channel_app),
-                description = "Alertas directas en la barra y panel de notificaciones.",
+                description = stringResource(R.string.notification_channel_app_desc),
                 checked = prefs.inAppChannel,
                 onCheckedChange = { checked ->
                     onPreferenceChange { it.copy(inAppChannel = checked) }
@@ -103,7 +103,7 @@ fun NotificationPreferencesContent(
 
             PreferenceToggleRow(
                 title = stringResource(R.string.notification_channel_email),
-                description = "Envío de resumen y alertas críticas a tu correo registrado.",
+                description = stringResource(R.string.notification_channel_email_desc),
                 checked = prefs.emailChannel,
                 onCheckedChange = { checked ->
                     onPreferenceChange { it.copy(emailChannel = checked) }
@@ -113,7 +113,7 @@ fun NotificationPreferencesContent(
 
             PreferenceToggleRow(
                 title = stringResource(R.string.notification_channel_sms),
-                description = "Alertas de emergencia por SMS a tu número de contacto.",
+                description = stringResource(R.string.notification_channel_sms_desc),
                 checked = prefs.smsChannel,
                 onCheckedChange = { checked ->
                     onPreferenceChange { it.copy(smsChannel = checked) }

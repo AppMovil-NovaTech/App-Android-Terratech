@@ -12,9 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import com.novatech.terratech.R
 import com.novatech.terratech.core.presentation.component.FarmCard
 import com.novatech.terratech.core.presentation.component.PrimaryButton
+import com.novatech.terratech.core.presentation.format.errorText
 import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 
 @Composable
@@ -53,102 +56,102 @@ fun FertilityZoneThresholdsContent(
     }
 
     var validationError by remember(thresholds) {
-        mutableStateOf<String?>(null)
+        mutableStateOf<Int?>(null)
     }
 
     FarmCard {
         Text(
-            text = "Configuracion de umbrales",
+            text = stringResource(R.string.zone_thresholds_title),
             style = MaterialTheme.typography.titleMedium
         )
 
         Text(
-            text = "Humedad del suelo (%)",
+            text = stringResource(R.string.threshold_section, stringResource(R.string.moisture), "%"),
             style = MaterialTheme.typography.titleSmall
         )
 
         ThresholdNumberField(
-            "Humedad minima",
+            stringResource(R.string.threshold_minimum, stringResource(R.string.moisture)),
             moistureMin,
             { moistureMin = it; validationError = null }
         )
         ThresholdNumberField(
-            "Humedad maxima",
+            stringResource(R.string.threshold_maximum, stringResource(R.string.moisture)),
             moistureMax,
             { moistureMax = it; validationError = null }
         )
 
         Text(
-            text = "Nitrogeno (ppm)",
+            text = stringResource(R.string.threshold_section, stringResource(R.string.nitrogen), "ppm"),
             style = MaterialTheme.typography.titleSmall
         )
 
         ThresholdNumberField(
-            "Nitrogeno minimo",
+            stringResource(R.string.threshold_minimum, stringResource(R.string.nitrogen)),
             nitrogenMin,
             { nitrogenMin = it; validationError = null }
         )
         ThresholdNumberField(
-            "Nitrogeno maximo",
+            stringResource(R.string.threshold_maximum, stringResource(R.string.nitrogen)),
             nitrogenMax,
             { nitrogenMax = it; validationError = null }
         )
 
         Text(
-            text = "Fosforo (ppm)",
+            text = stringResource(R.string.threshold_section, stringResource(R.string.phosphorus), "ppm"),
             style = MaterialTheme.typography.titleSmall
         )
 
         ThresholdNumberField(
-            "Fosforo minimo",
+            stringResource(R.string.threshold_minimum, stringResource(R.string.phosphorus)),
             phosphorusMin,
             { phosphorusMin = it; validationError = null }
         )
         ThresholdNumberField(
-            "Fosforo maximo",
+            stringResource(R.string.threshold_maximum, stringResource(R.string.phosphorus)),
             phosphorusMax,
             { phosphorusMax = it; validationError = null }
         )
 
         Text(
-            text = "Potasio (ppm)",
+            text = stringResource(R.string.threshold_section, stringResource(R.string.potassium), "ppm"),
             style = MaterialTheme.typography.titleSmall
         )
 
         ThresholdNumberField(
-            "Potasio minimo",
+            stringResource(R.string.threshold_minimum, stringResource(R.string.potassium)),
             potassiumMin,
             { potassiumMin = it; validationError = null }
         )
         ThresholdNumberField(
-            "Potasio maximo",
+            stringResource(R.string.threshold_maximum, stringResource(R.string.potassium)),
             potassiumMax,
             { potassiumMax = it; validationError = null }
         )
 
         validationError?.let {
             Text(
-                text = it,
+                text = stringResource(it),
                 color = MaterialTheme.colorScheme.error
             )
         }
 
         error?.let {
             Text(
-                text = "Error: $it",
+                text = errorText(it),
                 color = MaterialTheme.colorScheme.error
             )
         }
 
         if (saved) {
             Text(
-                text = "Umbrales guardados correctamente",
+                text = stringResource(R.string.thresholds_saved),
                 color = MaterialTheme.colorScheme.primary
             )
         }
 
         PrimaryButton(
-            "Guardar umbrales",
+            stringResource(R.string.save_thresholds),
             !busy
         ) {
             val values = listOf(
@@ -165,7 +168,7 @@ fun FertilityZoneThresholdsContent(
             }
 
             if (values.any { it == null }) {
-                validationError = "Introduce valores numericos validos."
+                validationError = R.string.thresholds_invalid_number
             } else {
                 val numbers = values.map { it!! }
 
@@ -196,9 +199,7 @@ fun FertilityZoneThresholdsContent(
                     !phosphorusValid ||
                     !potassiumValid
                 ) {
-                    validationError =
-                        "Cada minimo debe ser menor que su maximo. " +
-                            "La humedad debe estar entre 0 y 100."
+                    validationError = R.string.thresholds_invalid_range
                 } else {
                     validationError = null
 
@@ -219,13 +220,13 @@ fun FertilityZoneThresholdsContent(
         }
 
         PrimaryButton(
-            "Restablecer valores",
+            stringResource(R.string.reset_thresholds),
             !busy,
             onReset
         )
 
         PrimaryButton(
-            "Cerrar configuracion",
+            stringResource(R.string.close_thresholds),
             !busy,
             onClose
         )
