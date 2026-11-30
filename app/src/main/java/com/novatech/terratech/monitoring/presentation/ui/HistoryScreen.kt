@@ -2,6 +2,7 @@ package com.novatech.terratech.monitoring.presentation.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -79,7 +80,7 @@ fun HistoryScreen(
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (indicator in listOf("moisture", "temperature", "nitrogen", "phosphorus", "potassium")) {
                     FilterChip(
                         selected = selectedIndicator == indicator,

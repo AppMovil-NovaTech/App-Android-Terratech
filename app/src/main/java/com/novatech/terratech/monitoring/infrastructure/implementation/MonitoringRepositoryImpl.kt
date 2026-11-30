@@ -11,6 +11,8 @@ import com.novatech.terratech.monitoring.domain.entity.Field
 import com.novatech.terratech.monitoring.domain.entity.Reading
 import com.novatech.terratech.monitoring.domain.entity.Sensor
 import com.novatech.terratech.monitoring.domain.service.RecommendationEngine
+import com.novatech.terratech.monitoring.domain.service.RecommendationTexts
+import com.novatech.terratech.monitoring.domain.valueobject.RecommendationText
 import com.novatech.terratech.monitoring.domain.repository.MonitoringRepository
 import com.novatech.terratech.monitoring.domain.valueobject.Coordinates
 import com.novatech.terratech.monitoring.infrastructure.local.entity.DownloadRow
@@ -33,6 +35,7 @@ class MonitoringRepositoryImpl(
     private val api: MonitoringApi,
     private val db: TerraDatabase,
     private val store: SessionStore,
+    private val texts: RecommendationTexts,
 ) : MonitoringRepository {
     private val dao = db.dao()
 
@@ -243,7 +246,8 @@ class MonitoringRepositoryImpl(
         val fieldId =
             dao.sensors(user).firstOrNull()?.find { it.id == device }?.fieldId
                 ?: latestDto?.fieldId
-        val fieldName = fieldId?.let { fid -> dao.fields(user).firstOrNull()?.find { it.id == fid }?.name } ?: "Zona"
+        val fieldName = fieldId?.let { fid -> dao.fields(user).firstOrNull()?.find { it.id == fid }?.name }
+                ?: texts.text(RecommendationText.DEFAULT_ZONE)
         val minMoisture = history.minimumMoisturePercent
 
         // Only the newest reading's advice is shown (MonitoringState.deviceRecommendations).
@@ -254,6 +258,7 @@ class MonitoringRepositoryImpl(
                     RecommendationEngine.evaluate(
                         reading = it.domain(),
                         zoneName = fieldName,
+                        texts = texts,
                         minimumMoisture = minMoisture
                     )
                 }

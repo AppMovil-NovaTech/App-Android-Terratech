@@ -38,7 +38,7 @@ fun SensorScreen(state: MonitoringState, onHistory: () -> Unit) {
             if (recommendations.isNotEmpty()) {
                 item {
                     Text(
-                        "Recomendaciones Automáticas",
+                        stringResource(R.string.automatic_recommendations),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 }

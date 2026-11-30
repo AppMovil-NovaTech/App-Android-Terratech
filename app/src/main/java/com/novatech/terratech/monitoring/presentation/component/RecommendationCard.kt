@@ -7,6 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.novatech.terratech.R
 import com.novatech.terratech.core.presentation.component.FarmCard
 import com.novatech.terratech.core.presentation.component.Pill
 import com.novatech.terratech.monitoring.domain.entity.Recommendation
@@ -34,7 +36,7 @@ internal fun RecommendationCard(recommendation: Recommendation){
         )
         recommendation.actionSuggested?.let { action ->
             Text(
-                "Acción sugerida: $action",
+                stringResource(R.string.suggested_action, action),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary
             )

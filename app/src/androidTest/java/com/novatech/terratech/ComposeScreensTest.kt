@@ -2,12 +2,17 @@ package com.novatech.terratech
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -18,17 +23,24 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.novatech.terratech.iam.presentation.state.AccountState
 import com.novatech.terratech.iam.presentation.ui.AccountScreen
+import com.novatech.terratech.monitoring.domain.entity.FertilityZoneThresholds
 import com.novatech.terratech.monitoring.domain.entity.Field
 import com.novatech.terratech.monitoring.domain.entity.Reading
+import com.novatech.terratech.monitoring.presentation.component.FertilityThresholdAlertsCard
+import com.novatech.terratech.monitoring.presentation.component.FertilityZoneThresholdsContent
 import com.novatech.terratech.monitoring.presentation.state.MonitoringState
 import com.novatech.terratech.monitoring.presentation.ui.FieldsScreen
 import com.novatech.terratech.monitoring.presentation.ui.HistoryScreen
 import com.novatech.terratech.monitoring.presentation.ui.SensorScreen
+import com.novatech.terratech.notifications.presentation.state.NotificationPreferencesState
+import com.novatech.terratech.notifications.presentation.ui.NotificationPreferencesContent
 import com.novatech.terratech.ui.theme.TerraTechTheme
 import java.time.Instant
 import java.util.Locale
@@ -77,6 +89,55 @@ class ComposeScreensTest {
         compose.onNodeWithText("30 days").performClick()
         compose.runOnIdle { assertEquals(30, selected) }
         compose.onNodeWithText("No readings in this range").assertIsDisplayed()
+    }
+
+    @Test
+    fun historyIndicatorChipsKeepAUsableTouchWidth() {
+        compose.setContent { TerraTechTheme { HistoryScreen(MonitoringState(), {}, {}, {}) } }
+        for (label in listOf("Soil moisture", "Soil temperature", "Nitrogen", "Phosphorus", "Potassium")) {
+            compose.onNode(hasText(label) and hasClickAction()).assertWidthIsAtLeast(48.dp)
+        }
+    }
+
+    @Test
+    fun zoneThresholdSettingsAreInEnglishByDefault() {
+        val thresholds = FertilityZoneThresholds(1, 20.0, 60.0, 20.0, 40.0, 15.0, 30.0, 30.0, 50.0)
+        compose.setContent {
+            TerraTechTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    FertilityZoneThresholdsContent(thresholds, false, null, false, {}, {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("Threshold settings").assertIsDisplayed()
+        compose.onNodeWithText("Soil moisture minimum").performTextReplacement("abc")
+        compose.onNodeWithText("Save thresholds").performScrollTo().performClick()
+        compose.onNodeWithText("Enter valid numbers.").assertIsDisplayed()
+    }
+
+    @Test
+    fun zoneAlertIsInEnglishByDefault() {
+        val thresholds = FertilityZoneThresholds(1, 25.0, 70.0, 20.0, 40.0, 15.0, 30.0, 30.0, 50.0)
+        val now = Instant.now()
+        val reading = Reading(1, 1, now, 72.0, 24.0, 30.0, 20.0, 40.0, "SENSOR")
+        compose.setContent { TerraTechTheme { FertilityThresholdAlertsCard(reading, thresholds, now) } }
+        compose.onNodeWithText("ALERT: Soil moisture").assertIsDisplayed()
+        compose.onNodeWithText("72.0 % is above the maximum of 70.0 %.").assertIsDisplayed()
+        compose.onNodeWithText("Check the excess moisture before you keep irrigating.").assertIsDisplayed()
+    }
+
+    @Test
+    fun notificationChannelsAreInEnglishByDefault() {
+        compose.setContent {
+            TerraTechTheme {
+                NotificationPreferencesContent(
+                    NotificationPreferencesState(message = R.string.notification_preferences_updated),
+                    {},
+                )
+            }
+        }
+        compose.onNodeWithText("Preferences updated").assertIsDisplayed()
+        compose.onNodeWithText("Emergency alerts by SMS to your contact number.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

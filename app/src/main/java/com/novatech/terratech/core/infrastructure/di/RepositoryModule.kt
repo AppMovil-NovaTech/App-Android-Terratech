@@ -16,6 +16,7 @@ import com.novatech.terratech.monitoring.domain.repository.MonitoringRepository
 import com.novatech.terratech.monitoring.domain.repository.SatelliteImageRepository
 import com.novatech.terratech.monitoring.infrastructure.implementation.FieldWeatherRepositoryImpl
 import com.novatech.terratech.monitoring.infrastructure.implementation.MonitoringRepositoryImpl
+import com.novatech.terratech.monitoring.infrastructure.implementation.ResourceRecommendationTexts
 import com.novatech.terratech.monitoring.infrastructure.implementation.SatelliteImageRepositoryImpl
 import com.novatech.terratech.monitoring.infrastructure.remote.MonitoringApi
 import com.novatech.terratech.notifications.domain.repository.NotificationPreferencesRepository
@@ -57,7 +58,8 @@ object RepositoryModule {
         api: MonitoringApi,
         db: TerraDatabase,
         store: SessionStore,
-    ): MonitoringRepository = MonitoringRepositoryImpl(api, db, store)
+        texts: ResourceRecommendationTexts,
+    ): MonitoringRepository = MonitoringRepositoryImpl(api, db, store, texts)
 
     @Provides
     @Singleton

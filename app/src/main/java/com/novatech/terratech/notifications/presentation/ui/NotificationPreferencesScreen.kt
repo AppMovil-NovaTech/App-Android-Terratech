@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.novatech.terratech.notifications.presentation.viewmodel.NotificationPreferencesViewModel
 
@@ -27,8 +28,9 @@ fun NotificationPreferencesScreen(
         viewModel.load(userId)
     }
 
-    LaunchedEffect(state.message) {
-        state.message?.let {
+    val messageText = state.message?.let { stringResource(it) }
+    LaunchedEffect(messageText) {
+        messageText?.let {
             snackbarHostState.showSnackbar(it)
             viewModel.clearMessage()
         }
